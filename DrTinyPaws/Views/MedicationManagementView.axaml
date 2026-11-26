@@ -43,11 +43,12 @@
                                               Background="{Binding ColorHex, Converter={StaticResource HexToBrushConverter}}"
                                               CornerRadius="{StaticResource M3CornerFull}" />
 
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                    <StackPanel
+                                              Grid.Column="1"
+                                              VerticalAlignment="Center"
+                                              Spacing="4">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock
-                                                      Classes="title-medium emphasized"
-                                                      Text="{Binding Name}" />
+                                            <TextBlock Classes="title-medium emphasized" Text="{Binding Name}" />
                                             <Border
                                                       Padding="8,2"
                                                       VerticalAlignment="Center"
@@ -60,16 +61,25 @@
                                                           Text="{Binding Dosage}" />
                                             </Border>
                                         </StackPanel>
-                                        <StackPanel
-                                                  Orientation="Horizontal"
-                                                  Spacing="12">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
                                             <TextBlock
                                                       Classes="body-small muted"
                                                       IsVisible="{Binding Schedule, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                                       Text="{Binding Schedule}" />
-                                            <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ReminderTime, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                                <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center" Foreground="{DynamicResource M3OnSurfaceVariantBrush}" Kind="ClockOutline" />
-                                                <TextBlock Classes="body-small muted" VerticalAlignment="Center" Text="{Binding ReminderTime}" />
+                                            <StackPanel
+                                                      IsVisible="{Binding ReminderTime, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                      Orientation="Horizontal"
+                                                      Spacing="4">
+                                                <materialIcons:MaterialIcon
+                                                          Width="14"
+                                                          Height="14"
+                                                          VerticalAlignment="Center"
+                                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                                          Kind="ClockOutline" />
+                                                <TextBlock
+                                                          VerticalAlignment="Center"
+                                                          Classes="body-small muted"
+                                                          Text="{Binding ReminderTime}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </StackPanel>
@@ -84,7 +94,11 @@
                                                   Command="{Binding $parent[ContentPage].((vm:MedicationManagementViewModel)DataContext).RequestEditMedicationCommand}"
                                                   CommandParameter="{Binding}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Pencil" />
+                                                <materialIcons:MaterialIcon
+                                                          Width="16"
+                                                          Height="16"
+                                                          VerticalAlignment="Center"
+                                                          Kind="Pencil" />
                                                 <TextBlock VerticalAlignment="Center" Text="Edit" />
                                             </StackPanel>
                                         </Button>
@@ -117,7 +131,11 @@
                           Classes="m3-tonal"
                           Command="{Binding RequestAddMedicationCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Plus" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Plus" />
                         <TextBlock VerticalAlignment="Center" Text="Add New Medication" />
                     </StackPanel>
                 </Button>
@@ -126,7 +144,11 @@
                           Classes="m3-filled"
                           Command="{Binding CloseCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Check" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Check" />
                         <TextBlock VerticalAlignment="Center" Text="Done" />
                     </StackPanel>
                 </Button>

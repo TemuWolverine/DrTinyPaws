@@ -28,11 +28,11 @@
                   Grid.Column="0"
                   Grid.ColumnSpan="2"
                   Height="32"
-                  Background="Transparent"
-                  chrome:WindowDecorationProperties.ElementRole="TitleBar" />
+                  chrome:WindowDecorationProperties.ElementRole="TitleBar"
+                  Background="Transparent" />
 
         <!--  =============================================================  -->
-        <!--  M3 Expressive Navigation Rail (Medium / Expanded >= 600dp)     -->
+        <!--  M3 Expressive Navigation Rail (Medium / Expanded >= 600dp)  -->
         <!--  =============================================================  -->
         <Border
                   x:Name="NavRail"
@@ -248,7 +248,7 @@
         </Border>
 
         <!--  =============================================================  -->
-        <!--  Main Content Area (Peer Sections via CrossFade)                -->
+        <!--  Main Content Area (Peer Sections via CrossFade)  -->
         <!--  =============================================================  -->
         <TransitioningContentControl
                   x:Name="SectionHost"
@@ -264,7 +264,7 @@
         </TransitioningContentControl>
 
         <!--  =============================================================  -->
-        <!--  M3 Expressive Flexible Navigation Bar (Compact < 600dp)        -->
+        <!--  M3 Expressive Flexible Navigation Bar (Compact < 600dp)  -->
         <!--  =============================================================  -->
         <Border
                   x:Name="NavBar"

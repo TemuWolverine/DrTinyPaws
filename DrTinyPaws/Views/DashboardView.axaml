@@ -93,9 +93,7 @@
                                                   CommandParameter="{Binding}"
                                                   ToolTip.Tip="Log this group now at configured quantities">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock
-                                                          Classes="label-large"
-                                                          Text="{Binding Name}" />
+                                                <TextBlock Classes="label-large" Text="{Binding Name}" />
                                                 <materialIcons:MaterialIcon
                                                           Width="16"
                                                           Height="16"
@@ -193,9 +191,7 @@
                                                               VerticalAlignment="Center"
                                                               Orientation="Vertical"
                                                               Spacing="2">
-                                                        <TextBlock
-                                                                  Classes="title-small emphasized"
-                                                                  Text="{Binding MedicationName}" />
+                                                        <TextBlock Classes="title-small emphasized" Text="{Binding MedicationName}" />
 
                                                         <TextBlock
                                                                   Classes="body-small muted"
@@ -257,9 +253,7 @@
         </Border>
 
         <!--  M3 Expressive Floating Action Button Menu  -->
-        <controls:FloatingActionMenu
-                  IsOpen="{Binding IsQuickAddMenuOpen}"
-                  ItemsSource="{Binding LastAddedMedications}">
+        <controls:FloatingActionMenu IsOpen="{Binding IsQuickAddMenuOpen}" ItemsSource="{Binding LastAddedMedications}">
             <controls:FloatingActionMenu.ItemTemplate>
                 <DataTemplate x:DataType="models:Medication">
                     <controls:FloatingActionMenuItem
@@ -304,9 +298,7 @@
 
         <!--  Edit Intake Time Modal Dialog  -->
         <Grid IsVisible="{Binding IsEditingIntakeTime}">
-            <Border
-                      Background="{DynamicResource M3ScrimBrush}"
-                      PointerPressed="OnEditDialogScrimPointerPressed" />
+            <Border Background="{DynamicResource M3ScrimBrush}" PointerPressed="OnEditDialogScrimPointerPressed" />
             <Border
                       MaxWidth="420"
                       Margin="24"
@@ -318,12 +310,8 @@
                       CornerRadius="{StaticResource M3CornerExtraLarge}">
                 <StackPanel Spacing="16">
                     <StackPanel Spacing="4">
-                        <TextBlock
-                                  Classes="headline-small emphasized"
-                                  Text="Edit Log Entry" />
-                        <TextBlock
-                                  Classes="body-medium muted"
-                                  Text="{Binding EditingIntakeTitle}" />
+                        <TextBlock Classes="headline-small emphasized" Text="Edit Log Entry" />
+                        <TextBlock Classes="body-medium muted" Text="{Binding EditingIntakeTitle}" />
                     </StackPanel>
 
                     <Grid ColumnDefinitions="*,Auto">
@@ -378,9 +366,7 @@
                         <DatePicker HorizontalAlignment="Stretch" SelectedDate="{Binding EditingIntakeDate}" />
                     </StackPanel>
 
-                    <Grid
-                              Margin="0,8,0,0"
-                              ColumnDefinitions="*,Auto,Auto">
+                    <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto,Auto">
                         <Button
                                   Grid.Column="0"
                                   HorizontalAlignment="Left"
@@ -411,7 +397,11 @@
                                   Classes="m3-filled"
                                   Command="{Binding SaveEditIntakeTimeCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Check" />
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="Check" />
                                 <TextBlock VerticalAlignment="Center" Text="Save" />
                             </StackPanel>
                         </Button>

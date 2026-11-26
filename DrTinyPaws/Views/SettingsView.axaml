@@ -61,27 +61,46 @@
                                   Command="{Binding ConnectNextcloudBrowserCommand}"
                                   IsEnabled="{Binding !IsSyncing}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="OpenInNew" />
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="OpenInNew" />
                                 <TextBlock VerticalAlignment="Center" Text="Connect via Browser" />
                             </StackPanel>
                         </Button>
 
-                        <TextBlock Margin="0,4,0,0" Classes="label-medium muted" Text="Or configure manually with an App Password:" />
+                        <TextBlock
+                                  Margin="0,4,0,0"
+                                  Classes="label-medium muted"
+                                  Text="Or configure manually with an App Password:" />
                         <Grid ColumnDefinitions="*,*">
-                            <TextBox Grid.Column="0" Margin="0,0,6,0" PlaceholderText="Username" Text="{Binding NextcloudUsername}" />
-                            <TextBox Grid.Column="1" Margin="6,0,0,0" PasswordChar="•" PlaceholderText="App Password" Text="{Binding NextcloudAppPassword}" />
+                            <TextBox
+                                      Grid.Column="0"
+                                      Margin="0,0,6,0"
+                                      PlaceholderText="Username"
+                                      Text="{Binding NextcloudUsername}" />
+                            <TextBox
+                                      Grid.Column="1"
+                                      Margin="6,0,0,0"
+                                      PasswordChar="•"
+                                      PlaceholderText="App Password"
+                                      Text="{Binding NextcloudAppPassword}" />
                         </Grid>
                         <Button
                                   HorizontalAlignment="Left"
                                   Classes="m3-tonal"
                                   Command="{Binding SaveNextcloudManualCommand}"
-                                  IsEnabled="{Binding !IsSyncing}"
-                                  Content="Save Credentials" />
+                                  Content="Save Credentials"
+                                  IsEnabled="{Binding !IsSyncing}" />
                     </StackPanel>
 
                     <!--  OneDrive Configuration  -->
                     <StackPanel IsVisible="{Binding IsOneDriveSelected}" Spacing="8">
-                        <TextBlock Classes="body-small muted" Text="Uses Microsoft Graph AppFolder (Files.ReadWrite.AppFolder) via OAuth 2.0 PKCE." TextWrapping="Wrap" />
+                        <TextBlock
+                                  Classes="body-small muted"
+                                  Text="Uses Microsoft Graph AppFolder (Files.ReadWrite.AppFolder) via OAuth 2.0 PKCE."
+                                  TextWrapping="Wrap" />
                         <TextBox PlaceholderText="Azure App Client ID" Text="{Binding OneDriveClientId}" />
                         <Button
                                   HorizontalAlignment="Left"
@@ -89,7 +108,11 @@
                                   Command="{Binding ConnectOneDriveCommand}"
                                   IsEnabled="{Binding !IsSyncing}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="MicrosoftOnedrive" />
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="MicrosoftOnedrive" />
                                 <TextBlock VerticalAlignment="Center" Text="Sign in with Microsoft" />
                             </StackPanel>
                         </Button>
@@ -97,7 +120,10 @@
 
                     <!--  Google Drive Configuration  -->
                     <StackPanel IsVisible="{Binding IsGoogleDriveSelected}" Spacing="8">
-                        <TextBlock Classes="body-small muted" Text="Uses hidden Google Drive appDataFolder via OAuth 2.0 PKCE." TextWrapping="Wrap" />
+                        <TextBlock
+                                  Classes="body-small muted"
+                                  Text="Uses hidden Google Drive appDataFolder via OAuth 2.0 PKCE."
+                                  TextWrapping="Wrap" />
                         <TextBox PlaceholderText="Google OAuth Client ID" Text="{Binding GoogleDriveClientId}" />
                         <Button
                                   HorizontalAlignment="Left"
@@ -105,7 +131,11 @@
                                   Command="{Binding ConnectGoogleDriveCommand}"
                                   IsEnabled="{Binding !IsSyncing}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="GoogleDrive" />
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="GoogleDrive" />
                                 <TextBlock VerticalAlignment="Center" Text="Sign in with Google" />
                             </StackPanel>
                         </Button>
@@ -113,31 +143,49 @@
 
                     <!--  Local Folder Configuration  -->
                     <StackPanel IsVisible="{Binding IsLocalFolderSelected}" Spacing="8">
-                        <TextBlock Classes="body-small muted" Text="Reads and writes drtinypaws-sync.json in a local or Syncthing-synced folder." TextWrapping="Wrap" />
+                        <TextBlock
+                                  Classes="body-small muted"
+                                  Text="Reads and writes drtinypaws-sync.json in a local or Syncthing-synced folder."
+                                  TextWrapping="Wrap" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <TextBox Grid.Column="0" Margin="0,0,8,0" PlaceholderText="Folder path" Text="{Binding LocalSyncFolderInput}" />
-                            <Button Grid.Column="1" Classes="m3-tonal" Command="{Binding SaveLocalSyncFolderCommand}" Content="Use Folder" />
+                            <TextBox
+                                      Grid.Column="0"
+                                      Margin="0,0,8,0"
+                                      PlaceholderText="Folder path"
+                                      Text="{Binding LocalSyncFolderInput}" />
+                            <Button
+                                      Grid.Column="1"
+                                      Classes="m3-tonal"
+                                      Command="{Binding SaveLocalSyncFolderCommand}"
+                                      Content="Use Folder" />
                         </Grid>
                     </StackPanel>
 
                     <!--  Sync Status & Actions  -->
                     <StackPanel IsVisible="{Binding IsSyncProviderSelected}" Spacing="8">
-                        <TextBlock Classes="body-small emphasized" Text="{Binding SyncStatusMessage}" TextWrapping="Wrap" />
+                        <TextBlock
+                                  Classes="body-small emphasized"
+                                  Text="{Binding SyncStatusMessage}"
+                                  TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <Button
                                       Classes="m3-tonal"
                                       Command="{Binding SyncNowCommand}"
                                       IsEnabled="{Binding !IsSyncing}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Sync" />
+                                    <materialIcons:MaterialIcon
+                                              Width="18"
+                                              Height="18"
+                                              VerticalAlignment="Center"
+                                              Kind="Sync" />
                                     <TextBlock VerticalAlignment="Center" Text="Sync Now" />
                                 </StackPanel>
                             </Button>
                             <Button
                                       Classes="m3-text"
                                       Command="{Binding DisconnectSyncCommand}"
-                                      IsEnabled="{Binding !IsSyncing}"
-                                      Content="Disconnect" />
+                                      Content="Disconnect"
+                                      IsEnabled="{Binding !IsSyncing}" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -156,7 +204,11 @@
                               Classes="m3-tonal"
                               Command="{Binding BrowseDatabasePathCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="FolderOpenOutline" />
+                            <materialIcons:MaterialIcon
+                                      Width="18"
+                                      Height="18"
+                                      VerticalAlignment="Center"
+                                      Kind="FolderOpenOutline" />
                             <TextBlock VerticalAlignment="Center" Text="Browse" />
                         </StackPanel>
                     </Button>
@@ -165,21 +217,26 @@
 
             <Border Classes="m3-card-low">
                 <StackPanel Spacing="8">
+                    <TextBlock Classes="title-small emphasized" Text="How multi-device sync works:" />
                     <TextBlock
-                              Classes="title-small emphasized"
-                              Text="How multi-device sync works:" />
-                    <TextBlock Classes="body-medium muted" Text="1. Point DrTinyPaws on this computer and your other devices to a shared sync directory (e.g. your Syncthing or Nextcloud folder)." TextWrapping="Wrap" />
-                    <TextBlock Classes="body-medium muted" Text="2. DrTinyPaws monitors the database file with automatic change detection. When another device syncs updates, the UI reloads instantly!" TextWrapping="Wrap" />
+                              Classes="body-medium muted"
+                              Text="1. Point DrTinyPaws on this computer and your other devices to a shared sync directory (e.g. your Syncthing or Nextcloud folder)."
+                              TextWrapping="Wrap" />
+                    <TextBlock
+                              Classes="body-medium muted"
+                              Text="2. DrTinyPaws monitors the database file with automatic change detection. When another device syncs updates, the UI reloads instantly!"
+                              TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 
             <!--  Import from Pill Logger  -->
             <Border Classes="m3-card-low">
                 <StackPanel Spacing="10">
+                    <TextBlock Classes="title-small emphasized" Text="Import from Pill Logger" />
                     <TextBlock
-                              Classes="title-small emphasized"
-                              Text="Import from Pill Logger" />
-                    <TextBlock Classes="body-medium muted" Text="Select a Pill Logger database file (.db) to import all pills, intake history, and routine presets into DrTinyPaws." TextWrapping="Wrap" />
+                              Classes="body-medium muted"
+                              Text="Select a Pill Logger database file (.db) to import all pills, intake history, and routine presets into DrTinyPaws."
+                              TextWrapping="Wrap" />
 
                     <CheckBox Content="Clear existing data before import (recommended for clean migration)" IsChecked="{Binding ClearExistingDataOnImport}" />
 
@@ -190,7 +247,11 @@
                                   Command="{Binding ImportPillLoggerCommand}"
                                   IsEnabled="{Binding !IsImporting}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="DatabaseImportOutline" />
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="DatabaseImportOutline" />
                                 <TextBlock VerticalAlignment="Center" Text="Import Pill Logger DB..." />
                             </StackPanel>
                         </Button>
@@ -222,7 +283,11 @@
                           Classes="m3-text"
                           Command="{Binding ResetToDefaultPathCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Restore" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Restore" />
                         <TextBlock VerticalAlignment="Center" Text="Reset to Default Path" />
                     </StackPanel>
                 </Button>
@@ -232,7 +297,11 @@
                           Classes="m3-outlined"
                           Command="{Binding CancelCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Close" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Close" />
                         <TextBlock VerticalAlignment="Center" Text="Close" />
                     </StackPanel>
                 </Button>
@@ -241,7 +310,11 @@
                           Classes="m3-filled"
                           Command="{Binding SavePathCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Save Path" />
                     </StackPanel>
                 </Button>

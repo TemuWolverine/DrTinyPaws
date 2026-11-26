@@ -12,9 +12,7 @@
           x:DataType="vm:WeeklyChartViewModel"
           mc:Ignorable="d">
 
-    <Border
-              Padding="16,12,16,8"
-              Classes="m3-card-low">
+    <Border Padding="16,12,16,8" Classes="m3-card-low">
         <Grid RowDefinitions="Auto,*">
             <!--  Week Navigation Toolbar  -->
             <Grid

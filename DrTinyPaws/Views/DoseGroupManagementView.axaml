@@ -37,10 +37,11 @@
                                           Padding="16,12"
                                           Classes="m3-card-low">
                                     <Grid ColumnDefinitions="*,Auto">
-                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
-                                            <TextBlock
-                                                      Classes="title-medium emphasized"
-                                                      Text="{Binding Name}" />
+                                        <StackPanel
+                                                  Grid.Column="0"
+                                                  VerticalAlignment="Center"
+                                                  Spacing="4">
+                                            <TextBlock Classes="title-medium emphasized" Text="{Binding Name}" />
                                             <TextBlock
                                                       Classes="body-small muted"
                                                       IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
@@ -59,9 +60,7 @@
                                                                   Padding="8,3"
                                                                   Background="{DynamicResource M3SecondaryContainerBrush}"
                                                                   CornerRadius="{StaticResource M3CornerSmall}">
-                                                            <TextBlock
-                                                                      Classes="label-small"
-                                                                      Foreground="{DynamicResource M3OnSecondaryContainerBrush}">
+                                                            <TextBlock Classes="label-small" Foreground="{DynamicResource M3OnSecondaryContainerBrush}">
                                                                 <Run FontWeight="Bold" Text="{Binding Quantity}" />
                                                                 <Run Text="× " />
                                                                 <Run Text="{Binding MedicationName}" />
@@ -81,7 +80,11 @@
                                                       Command="{Binding $parent[ContentPage].((vm:DoseGroupManagementViewModel)DataContext).EditGroupCommand}"
                                                       CommandParameter="{Binding}">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                                    <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Pencil" />
+                                                    <materialIcons:MaterialIcon
+                                                              Width="16"
+                                                              Height="16"
+                                                              VerticalAlignment="Center"
+                                                              Kind="Pencil" />
                                                     <TextBlock VerticalAlignment="Center" Text="Edit" />
                                                 </StackPanel>
                                             </Button>
@@ -107,14 +110,10 @@
                 <!--  Edit/Create Mode  -->
                 <ScrollViewer MaxHeight="450" IsVisible="{Binding IsEditing}">
                     <StackPanel Spacing="10">
-                        <TextBlock
-                                  Classes="label-large emphasized"
-                                  Text="Preset Name *" />
+                        <TextBlock Classes="label-large emphasized" Text="Preset Name *" />
                         <TextBox PlaceholderText="e.g. Morning Routine, Bedtime Dose" Text="{Binding GroupName}" />
 
-                        <TextBlock
-                                  Classes="label-large emphasized"
-                                  Text="Description (optional)" />
+                        <TextBlock Classes="label-large emphasized" Text="Description (optional)" />
                         <TextBox PlaceholderText="Brief reminder description" Text="{Binding GroupDescription}" />
 
                         <TextBlock
@@ -134,9 +133,7 @@
                                                       Margin="0,0,8,0"
                                                       IsChecked="{Binding IsIncluded}" />
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock
-                                                          Classes="title-small emphasized"
-                                                          Text="{Binding Medication.Name}" />
+                                                <TextBlock Classes="title-small emphasized" Text="{Binding Medication.Name}" />
                                                 <TextBlock Classes="body-small muted" Text="{Binding Medication.Dosage}" />
                                             </StackPanel>
                                             <StackPanel
@@ -180,7 +177,11 @@
                           Command="{Binding StartNewGroupCommand}"
                           IsVisible="{Binding !IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Plus" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Plus" />
                         <TextBlock VerticalAlignment="Center" Text="New Preset Group" />
                     </StackPanel>
                 </Button>
@@ -192,7 +193,11 @@
                           Command="{Binding CancelEditCommand}"
                           IsVisible="{Binding IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Close" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Close" />
                         <TextBlock VerticalAlignment="Center" Text="Cancel" />
                     </StackPanel>
                 </Button>
@@ -202,7 +207,11 @@
                           Command="{Binding SaveGroupCommand}"
                           IsVisible="{Binding IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Save Group" />
                     </StackPanel>
                 </Button>
@@ -213,7 +222,11 @@
                           Command="{Binding CloseCommand}"
                           IsVisible="{Binding !IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Check" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Check" />
                         <TextBlock VerticalAlignment="Center" Text="Close" />
                     </StackPanel>
                 </Button>

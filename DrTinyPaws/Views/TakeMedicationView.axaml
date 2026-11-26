@@ -56,16 +56,17 @@
                                           Margin="0,0,8,0"
                                           VerticalAlignment="Center"
                                           IsChecked="{Binding IsSelected}" />
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <StackPanel
+                                          Grid.Column="1"
+                                          VerticalAlignment="Center"
+                                          Spacing="2">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <Ellipse
                                                   Width="12"
                                                   Height="12"
                                                   VerticalAlignment="Center"
                                                   Fill="{Binding Medication.ColorHex, Converter={StaticResource HexToBrushConverter}}" />
-                                        <TextBlock
-                                                  Classes="title-small emphasized"
-                                                  Text="{Binding Medication.Name}" />
+                                        <TextBlock Classes="title-small emphasized" Text="{Binding Medication.Name}" />
                                     </StackPanel>
                                     <TextBlock
                                               Margin="20,0,0,0"

@@ -72,7 +72,10 @@
                 </ItemsControl>
                 <!--  Custom Hex preview  -->
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock VerticalAlignment="Center" Classes="body-medium muted" Text="Selected:" />
+                    <TextBlock
+                              VerticalAlignment="Center"
+                              Classes="body-medium muted"
+                              Text="Selected:" />
                     <Border
                               Width="24"
                               Height="24"
@@ -118,7 +121,11 @@
                           Classes="m3-outlined"
                           Command="{Binding CancelCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Close" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="Close" />
                         <TextBlock VerticalAlignment="Center" Text="Cancel" />
                     </StackPanel>
                 </Button>
@@ -128,7 +135,11 @@
                           Command="{Binding SaveCommand}"
                           IsVisible="{Binding !IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Save Medication" />
                     </StackPanel>
                 </Button>
@@ -138,7 +149,11 @@
                           Command="{Binding SaveCommand}"
                           IsVisible="{Binding IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  VerticalAlignment="Center"
+                                  Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Update Medication" />
                     </StackPanel>
                 </Button>
