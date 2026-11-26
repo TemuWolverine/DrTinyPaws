@@ -34,7 +34,7 @@ public class DateTimeFormatConverter : IValueConverter
                     return $"{(int)elapsed.TotalHours}h ago";
                 }
 
-                return $"{(int)elapsed.TotalHours}h {elapsed.Minutes}m ago";
+                return $"{(int)elapsed.TotalHours}h{elapsed.Minutes}m ago";
             }
             if (dt.Date == now.Date.AddDays(-1))
             {
