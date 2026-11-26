@@ -5,6 +5,7 @@ using ReactiveUI.SourceGenerators;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DrTinyPaws.ViewModels;
@@ -13,15 +14,25 @@ public partial class DashboardViewModel : ViewModelBase
 {
     private readonly IDataStore _dataStore;
     private readonly INotificationService _notificationService;
+    private MedicationIntake? _editingIntake;
+    private MedicationIntake? _lastDeletedIntake;
+    private CancellationTokenSource? _undoCts;
     [Reactive] public partial WeeklyChartViewModel ChartViewModel { get; set; }
     public ObservableCollection<DoseGroup> DoseGroups { get; } = [];
+    [Reactive] public partial DateTimeOffset EditingIntakeDate { get; set; } = DateTimeOffset.Now;
+    [Reactive] public partial TimeSpan EditingIntakeTime { get; set; } = DateTime.Now.TimeOfDay;
+    [Reactive] public partial string EditingIntakeTitle { get; set; } = string.Empty;
+    [Reactive] public partial bool IsEditingIntakeTime { get; set; }
     public ObservableCollection<Medication> LastAddedMedications { get; } = [];
     public ObservableCollection<Medication> Medications { get; } = [];
     [Reactive] public partial string NotificationBanner { get; set; } = string.Empty;
     public ObservableCollection<MedicationIntake> RecentIntakes { get; } = [];
     [Reactive] public partial bool ShowNotificationBanner { get; set; }
+    [Reactive] public partial bool ShowUndoBanner { get; set; }
     [Reactive] public partial int TotalDosesThisWeek { get; set; }
     [Reactive] public partial int TotalDosesToday { get; set; }
+    [Reactive] public partial string UndoBannerMessage { get; set; } = string.Empty;
+    [Reactive] public partial bool IsQuickAddMenuOpen { get; set; }
 
     public DashboardViewModel(INavigationService? navigationService, IDataStore dataStore, INotificationService notificationService)
         : base(navigationService)
@@ -59,10 +70,114 @@ public partial class DashboardViewModel : ViewModelBase
     }
 
     [ReactiveCommand]
+    public void BeginEditIntakeTime(MedicationIntake intake)
+    {
+        if (intake == null)
+            return;
+
+        IsQuickAddMenuOpen = false;
+        _editingIntake = intake;
+        EditingIntakeTitle = $"{intake.Quantity}× {intake.MedicationName}";
+        EditingIntakeDate = new DateTimeOffset(DateTime.SpecifyKind(intake.TakenAt.Date, DateTimeKind.Local));
+        EditingIntakeTime = intake.TakenAt.TimeOfDay;
+        IsEditingIntakeTime = true;
+    }
+
+    [ReactiveCommand]
+    public void CancelEditIntakeTime()
+    {
+        _editingIntake = null;
+        IsEditingIntakeTime = false;
+        EditingIntakeTitle = string.Empty;
+    }
+
+    [ReactiveCommand]
+    public async Task SaveEditIntakeTimeAsync()
+    {
+        var intake = _editingIntake;
+        _editingIntake = null;
+        IsEditingIntakeTime = false;
+        EditingIntakeTitle = string.Empty;
+
+        if (intake == null)
+            return;
+
+        var updatedTakenAt = EditingIntakeDate.Date.Add(EditingIntakeTime);
+        await _dataStore.UpdateIntakeTakenAtAsync(intake.Id, updatedTakenAt);
+        await RefreshDataAsync();
+    }
+
+    [ReactiveCommand]
     public async Task DeleteIntakeAsync(MedicationIntake intake)
     {
+        if (intake == null)
+            return;
+
         await _dataStore.DeleteIntakeAsync(intake.Id);
+        _lastDeletedIntake = intake;
+        UndoBannerMessage = $"Deleted {intake.Quantity}× {intake.MedicationName}";
+        ShowUndoBanner = true;
+
+        _undoCts?.Cancel();
+        _undoCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _undoCts = cts;
+        _ = AutoDismissUndoAsync(cts.Token);
+
         await RefreshDataAsync();
+    }
+
+    [ReactiveCommand]
+    public async Task UndoDeleteIntakeAsync()
+    {
+        _undoCts?.Cancel();
+        _undoCts?.Dispose();
+        _undoCts = null;
+
+        var intake = _lastDeletedIntake;
+        _lastDeletedIntake = null;
+        ShowUndoBanner = false;
+        UndoBannerMessage = string.Empty;
+
+        if (intake == null)
+            return;
+
+        await _dataStore.RestoreIntakeAsync(intake.Id);
+        await RefreshDataAsync();
+    }
+
+    [ReactiveCommand]
+    public void DismissUndoBanner()
+    {
+        _undoCts?.Cancel();
+        _undoCts?.Dispose();
+        _undoCts = null;
+        _lastDeletedIntake = null;
+        ShowUndoBanner = false;
+        UndoBannerMessage = string.Empty;
+    }
+
+    private async Task AutoDismissUndoAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(5), token);
+            if (token.IsCancellationRequested)
+                return;
+
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                if (token.IsCancellationRequested)
+                    return;
+
+                _lastDeletedIntake = null;
+                ShowUndoBanner = false;
+                UndoBannerMessage = string.Empty;
+            });
+        }
+        catch (OperationCanceledException)
+        {
+        }
     }
 
     [ReactiveCommand]
@@ -112,8 +227,21 @@ public partial class DashboardViewModel : ViewModelBase
     }
 
     [ReactiveCommand]
+    public void ToggleQuickAddMenu()
+    {
+        IsQuickAddMenuOpen = !IsQuickAddMenuOpen;
+    }
+
+    [ReactiveCommand]
+    public void CloseQuickAddMenu()
+    {
+        IsQuickAddMenuOpen = false;
+    }
+
+    [ReactiveCommand]
     public async Task OpenTakeMedicationAsync()
     {
+        IsQuickAddMenuOpen = false;
         if (NavigationService == null)
             return;
 
@@ -125,6 +253,7 @@ public partial class DashboardViewModel : ViewModelBase
     [ReactiveCommand]
     public async Task QuickAddMedicationAsync(Medication medication)
     {
+        IsQuickAddMenuOpen = false;
         Console.WriteLine($"[DashboardViewModel] QuickAddMedicationAsync TRIGGERED for {medication?.Name} ({medication?.Id})");
         if (medication == null || NavigationService == null)
             return;
@@ -137,6 +266,7 @@ public partial class DashboardViewModel : ViewModelBase
     [ReactiveCommand]
     public async Task QuickAddOtherAsync()
     {
+        IsQuickAddMenuOpen = false;
         Console.WriteLine("[DashboardViewModel] QuickAddOtherAsync TRIGGERED");
         await OpenTakeMedicationAsync();
     }

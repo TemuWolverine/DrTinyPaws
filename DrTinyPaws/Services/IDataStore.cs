@@ -1,4 +1,5 @@
 using DrTinyPaws.Models;
+using DrTinyPaws.Services.Sync;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -14,6 +15,10 @@ public interface IDataStore
     Task DeleteDoseGroupAsync(string id);
 
     Task DeleteIntakeAsync(string id);
+
+    Task RestoreIntakeAsync(string id);
+
+    Task UpdateIntakeTakenAtAsync(string id, DateTime takenAt);
 
     Task DeleteMedicationAsync(string id);
 
@@ -37,7 +42,7 @@ public interface IDataStore
     // Import
     Task<PillLoggerImportResult> ImportPillLoggerDatabaseAsync(string sourceDbPath, bool clearExistingData = true);
 
-    Task InitializeAsync(bool seedSampleData = true);
+    Task InitializeAsync();
 
     Task LogIntakeAsync(MedicationIntake intake);
 
@@ -47,5 +52,9 @@ public interface IDataStore
 
     Task SaveMedicationAsync(Medication medication);
 
-    Task SetDatabasePathAsync(string newPath, bool seedSampleData = true);
+    Task SetDatabasePathAsync(string newPath);
+
+    // Sync
+    Task<SyncSnapshot> ExportSyncSnapshotAsync();
+    Task<bool> MergeSyncSnapshotAsync(SyncSnapshot remote);
 }

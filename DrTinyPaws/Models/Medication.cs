@@ -13,4 +13,6 @@ public class Medication
     public string? Notes { get; set; }
     public string? ReminderTime { get; set; }
     public string? Schedule { get; set; }
+    public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
+    public bool IsDeleted { get; set; }
 }

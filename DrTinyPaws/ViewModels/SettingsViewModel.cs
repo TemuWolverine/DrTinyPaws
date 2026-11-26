@@ -1,7 +1,9 @@
 using DrTinyPaws.Services;
+using DrTinyPaws.Services.Sync;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reactive;
 using System.Reactive.Linq;
@@ -12,6 +14,9 @@ namespace DrTinyPaws.ViewModels;
 public partial class SettingsViewModel : ViewModelBase
 {
     private readonly IDataStore _dataStore;
+    private readonly ISyncService _syncService;
+    private SyncProviderKind _selectedSyncProvider = SyncProviderKind.None;
+
     public event Action? Cancelled;
     public event Action? Saved;
     [Reactive] public partial bool ClearExistingDataOnImport { get; set; } = true;
@@ -28,11 +33,66 @@ public partial class SettingsViewModel : ViewModelBase
     [Reactive]
     public partial string StatusMessage { get; set; } = string.Empty;
 
-    public SettingsViewModel(IDataStore dataStore, DrTinyPaws.Services.INavigationService? navigationService = null) : base(navigationService)
+    // Cloud Sync properties
+    public IReadOnlyList<SyncProviderKind> AvailableSyncProviders { get; } =
+    [
+        SyncProviderKind.None,
+        SyncProviderKind.Nextcloud,
+        SyncProviderKind.OneDrive,
+        SyncProviderKind.GoogleDrive,
+        SyncProviderKind.LocalFolder
+    ];
+
+    public SyncProviderKind SelectedSyncProvider
+    {
+        get => _selectedSyncProvider;
+        set
+        {
+            if (_selectedSyncProvider == value) return;
+            this.RaiseAndSetIfChanged(ref _selectedSyncProvider, value);
+            this.RaisePropertyChanged(nameof(IsNextcloudSelected));
+            this.RaisePropertyChanged(nameof(IsOneDriveSelected));
+            this.RaisePropertyChanged(nameof(IsGoogleDriveSelected));
+            this.RaisePropertyChanged(nameof(IsLocalFolderSelected));
+            this.RaisePropertyChanged(nameof(IsSyncProviderSelected));
+        }
+    }
+
+    public bool IsSyncProviderSelected => SelectedSyncProvider != SyncProviderKind.None;
+    public bool IsNextcloudSelected => SelectedSyncProvider == SyncProviderKind.Nextcloud;
+    public bool IsOneDriveSelected => SelectedSyncProvider == SyncProviderKind.OneDrive;
+    public bool IsGoogleDriveSelected => SelectedSyncProvider == SyncProviderKind.GoogleDrive;
+    public bool IsLocalFolderSelected => SelectedSyncProvider == SyncProviderKind.LocalFolder;
+
+    [Reactive] public partial string NextcloudServerUrl { get; set; } = string.Empty;
+    [Reactive] public partial string NextcloudUsername { get; set; } = string.Empty;
+    [Reactive] public partial string NextcloudAppPassword { get; set; } = string.Empty;
+    [Reactive] public partial string OneDriveClientId { get; set; } = string.Empty;
+    [Reactive] public partial string GoogleDriveClientId { get; set; } = string.Empty;
+    [Reactive] public partial string LocalSyncFolderInput { get; set; } = string.Empty;
+    [Reactive] public partial string SyncStatusMessage { get; set; } = string.Empty;
+    [Reactive] public partial string LastSyncedText { get; set; } = string.Empty;
+    [Reactive] public partial bool IsSyncing { get; set; }
+
+    public SettingsViewModel(
+        IDataStore dataStore,
+        DrTinyPaws.Services.INavigationService? navigationService = null,
+        ISyncService? syncService = null) : base(navigationService)
     {
         _dataStore = dataStore;
+        _syncService = syncService ?? ServiceLocator.SyncService;
         CurrentDatabasePath = dataStore.DatabasePath;
         CustomPathInput = dataStore.DatabasePath;
+
+        SelectedSyncProvider = _syncService.ActiveProviderKind;
+        NextcloudServerUrl = _syncService.Nextcloud.ServerUrl;
+        NextcloudUsername = _syncService.Nextcloud.Username;
+        OneDriveClientId = _syncService.OneDrive.ClientId;
+        GoogleDriveClientId = _syncService.GoogleDrive.ClientId;
+        LocalSyncFolderInput = _syncService.LocalFolder.FolderPath;
+        ApplySyncStatus(_syncService.CurrentStatus);
+
+        _syncService.StatusChanged += (_, status) => ApplySyncStatus(status);
     }
 
     [ReactiveCommand]
@@ -133,5 +193,167 @@ public partial class SettingsViewModel : ViewModelBase
             StatusMessage = $"Failed to set path: {ex.Message}";
             IsSuccess = false;
         }
+    }
+
+    [ReactiveCommand]
+    public async Task ConnectNextcloudBrowserAsync()
+    {
+        if (string.IsNullOrWhiteSpace(NextcloudServerUrl))
+        {
+            SyncStatusMessage = "Enter your Nextcloud server URL first.";
+            return;
+        }
+
+        IsSyncing = true;
+        SyncStatusMessage = "Waiting for Nextcloud browser approval...";
+        try
+        {
+            await _syncService.Nextcloud.ConnectWithLoginFlowAsync(NextcloudServerUrl);
+            NextcloudServerUrl = _syncService.Nextcloud.ServerUrl;
+            NextcloudUsername = _syncService.Nextcloud.Username;
+            await _syncService.SetActiveProviderAsync(SyncProviderKind.Nextcloud);
+        }
+        catch (Exception ex)
+        {
+            SyncStatusMessage = $"Nextcloud login failed: {ex.Message}";
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task SaveNextcloudManualAsync()
+    {
+        if (string.IsNullOrWhiteSpace(NextcloudServerUrl) ||
+            string.IsNullOrWhiteSpace(NextcloudUsername) ||
+            string.IsNullOrWhiteSpace(NextcloudAppPassword))
+        {
+            SyncStatusMessage = "Server URL, username, and app password are required.";
+            return;
+        }
+
+        IsSyncing = true;
+        try
+        {
+            await _syncService.Nextcloud.ConfigureManualAsync(NextcloudServerUrl, NextcloudUsername, NextcloudAppPassword);
+            await _syncService.SetActiveProviderAsync(SyncProviderKind.Nextcloud);
+        }
+        catch (Exception ex)
+        {
+            SyncStatusMessage = $"Nextcloud connection failed: {ex.Message}";
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task ConnectOneDriveAsync()
+    {
+        if (string.IsNullOrWhiteSpace(OneDriveClientId))
+        {
+            SyncStatusMessage = "Enter your OneDrive App Client ID first.";
+            return;
+        }
+
+        IsSyncing = true;
+        SyncStatusMessage = "Signing in to Microsoft OneDrive...";
+        try
+        {
+            await _syncService.OneDrive.ConnectAsync(OneDriveClientId);
+            await _syncService.SetActiveProviderAsync(SyncProviderKind.OneDrive);
+        }
+        catch (Exception ex)
+        {
+            SyncStatusMessage = $"OneDrive sign-in failed: {ex.Message}";
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task ConnectGoogleDriveAsync()
+    {
+        if (string.IsNullOrWhiteSpace(GoogleDriveClientId))
+        {
+            SyncStatusMessage = "Enter your Google OAuth Client ID first.";
+            return;
+        }
+
+        IsSyncing = true;
+        SyncStatusMessage = "Signing in to Google Drive...";
+        try
+        {
+            await _syncService.GoogleDrive.ConnectAsync(GoogleDriveClientId);
+            await _syncService.SetActiveProviderAsync(SyncProviderKind.GoogleDrive);
+        }
+        catch (Exception ex)
+        {
+            SyncStatusMessage = $"Google Drive sign-in failed: {ex.Message}";
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task SaveLocalSyncFolderAsync()
+    {
+        if (string.IsNullOrWhiteSpace(LocalSyncFolderInput))
+        {
+            SyncStatusMessage = "Enter a valid sync folder path.";
+            return;
+        }
+
+        IsSyncing = true;
+        try
+        {
+            await _syncService.LocalFolder.ConfigureAsync(LocalSyncFolderInput);
+            await _syncService.SetActiveProviderAsync(SyncProviderKind.LocalFolder);
+        }
+        catch (Exception ex)
+        {
+            SyncStatusMessage = $"Local folder sync failed: {ex.Message}";
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task SyncNowAsync()
+    {
+        IsSyncing = true;
+        try
+        {
+            await _syncService.SyncNowAsync();
+        }
+        finally
+        {
+            IsSyncing = false;
+        }
+    }
+
+    [ReactiveCommand]
+    public async Task DisconnectSyncAsync()
+    {
+        await _syncService.DisconnectActiveProviderAsync();
+        SelectedSyncProvider = SyncProviderKind.None;
+    }
+
+    private void ApplySyncStatus(SyncStatus status)
+    {
+        IsSyncing = status.State == SyncState.Syncing;
+        SyncStatusMessage = status.Message;
+        LastSyncedText = status.LastSyncedAtUtc.HasValue
+            ? $"Last synced: {status.LastSyncedAtUtc.Value.ToLocalTime():g}"
+            : "Not synced yet";
     }
 }

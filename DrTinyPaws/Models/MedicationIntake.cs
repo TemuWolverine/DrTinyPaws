@@ -12,4 +12,6 @@ public class MedicationIntake
     public string? Notes { get; set; }
     public int Quantity { get; set; } = 1;
     public DateTime TakenAt { get; set; } = DateTime.Now;
+    public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
+    public bool IsDeleted { get; set; }
 }

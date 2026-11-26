@@ -15,6 +15,8 @@ sealed class Program
         try
         {
             DrTinyPaws.Services.ServiceLocator.NotificationService = new DrTinyPaws.Desktop.Services.WindowsNotificationService();
+            DrTinyPaws.Services.ServiceLocator.SecureStorage = new DrTinyPaws.Desktop.Services.DesktopSecureStorage();
+            DrTinyPaws.Services.ServiceLocator.OAuthLauncher = new DrTinyPaws.Desktop.Services.DesktopOAuthLauncher();
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         }
         catch (Exception ex)
