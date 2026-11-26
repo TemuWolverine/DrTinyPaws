@@ -15,21 +15,13 @@
 
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://DrTinyPaws/Themes/M3Tokens.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+
             <!--  Converters  -->
             <converters:HexToBrushConverter x:Key="HexToBrushConverter" />
             <converters:DateTimeFormatConverter x:Key="DateTimeFormatConverter" />
-
-            <!--  Font Sizes  -->
-            <x:Double x:Key="DisplayFontSize">36</x:Double>
-            <x:Double x:Key="TitleFontSize">20</x:Double>
-            <x:Double x:Key="HeaderFontSize">18</x:Double>
-            <x:Double x:Key="SubHeaderFontSize">16</x:Double>
-            <x:Double x:Key="SectionHeaderFontSize">15</x:Double>
-            <x:Double x:Key="MediumTextFontSize">14</x:Double>
-            <x:Double x:Key="BodyTextFontSize">13</x:Double>
-            <x:Double x:Key="NormalTextFontSize">12</x:Double>
-            <x:Double x:Key="SmallTextFontSize">11</x:Double>
-            <x:Double x:Key="ExtraSmallTextFontSize">10</x:Double>
 
             <StreamGeometry x:Key="NavigationPageMenuIcon">M3 17h18a1 1 0 0 1 .117 1.993L21 19H3a1 1 0 0 1-.117-1.993L3 17h18H3Zm0-6 18-.002a1 1 0 0 1 .117 1.993l-.117.007L3 13a1 1 0 0 1-.117-1.993L3 11l18-.002L3 11Zm0-6h18a1 1 0 0 1 .117 1.993L21 7H3a1 1 0 0 1-.117-1.993L3 5h18H3Z</StreamGeometry>
         </ResourceDictionary>
@@ -38,19 +30,13 @@
     <Application.Styles>
         <themes:MaterialTheme PrimaryColor="Blue" SecondaryColor="Amber" />
         <materialIcons:MaterialIconStyles />
-
-        <Style Selector="ContentPage">
-            <Setter Property="Background" Value="{DynamicResource MaterialBackgroundBrush}" />
-        </Style>
-        <Style Selector="NavigationPage">
-            <Setter Property="Background" Value="{DynamicResource MaterialBackgroundBrush}" />
-        </Style>
-        <Style Selector="PathIcon">
-            <Setter Property="Foreground" Value="{DynamicResource MaterialBodyBrush}" />
-        </Style>
+        <StyleInclude Source="avares://DrTinyPaws/Themes/M3Styles.axaml" />
+        <StyleInclude Source="avares://DrTinyPaws/Themes/FloatingActionMenu.axaml" />
 
         <Style Selector="NavigationPage /template/ Border#PART_NavigationBar">
             <Setter Property="(chrome:WindowDecorationProperties.ElementRole)" Value="TitleBar" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
         </Style>
         <Style Selector="NavigationPage /template/ Button#PART_BackButton">
             <Setter Property="(chrome:WindowDecorationProperties.ElementRole)" Value="User" />

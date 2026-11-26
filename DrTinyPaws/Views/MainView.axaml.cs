@@ -5,18 +5,29 @@ using DrTinyPaws.Services;
 
 namespace DrTinyPaws.Views;
 
-public partial class MainView : DrawerPage
+public partial class MainView : UserControl
 {
+    private const double CompactBreakpointWidth = 600.0;
     private IInsetsManager? _insetsManager;
     private TopLevel? _topLevel;
 
     public MainView()
     {
         InitializeComponent();
+        DesktopTitleBar.IsVisible = !System.OperatingSystem.IsAndroid();
         if (ServiceLocator.NavigationService is NavigationService navService)
         {
-            navService.Attach(NavPage);
+            navService.Attach(SectionHost, DashboardNavPage);
         }
+
+        SizeChanged += OnViewSizeChanged;
+    }
+
+    private void OnViewSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        var isCompact = e.NewSize.Width < CompactBreakpointWidth;
+        NavBar.IsVisible = isCompact;
+        NavRail.IsVisible = !isCompact;
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -68,7 +79,7 @@ public partial class MainView : DrawerPage
         if (rawPadding.Top > 60)
         {
             var scale = scaling > 1.0 ? scaling : (rawPadding.Top / 45.0);
-            SafeAreaPadding = new Thickness(
+            Padding = new Thickness(
                 rawPadding.Left / scale,
                 rawPadding.Top / scale,
                 rawPadding.Right / scale,
@@ -76,7 +87,7 @@ public partial class MainView : DrawerPage
         }
         else
         {
-            SafeAreaPadding = rawPadding;
+            Padding = rawPadding;
         }
     }
 }

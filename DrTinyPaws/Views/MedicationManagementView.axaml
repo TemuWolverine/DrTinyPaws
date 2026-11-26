@@ -10,7 +10,6 @@
           d:DesignHeight="600"
           d:DesignWidth="680"
           x:DataType="vm:MedicationManagementViewModel"
-          Header="Medications"
           mc:Ignorable="d">
 
     <ScrollViewer Margin="16,12">
@@ -22,8 +21,7 @@
                 <TextBlock
                           Grid.Column="1"
                           VerticalAlignment="Center"
-                          FontSize="{StaticResource HeaderFontSize}"
-                          FontWeight="Bold"
+                          Classes="headline-small emphasized"
                           Text="Manage Medications" />
             </Grid>
 
@@ -33,47 +31,45 @@
                         <DataTemplate x:DataType="models:Medication">
                             <Border
                                       Margin="0,0,0,8"
-                                      Padding="12,8"
-                                      Background="{DynamicResource MaterialPaperBrush}"
-                                      BorderBrush="{DynamicResource MaterialDividerBrush}"
-                                      BorderThickness="1"
-                                      CornerRadius="8">
+                                      Padding="16,12"
+                                      Classes="m3-card-low">
                                 <Grid ColumnDefinitions="Auto,*,Auto">
                                     <Border
                                               Grid.Column="0"
-                                              Width="14"
-                                              Height="14"
-                                              Margin="0,0,10,0"
+                                              Width="16"
+                                              Height="16"
+                                              Margin="0,0,12,0"
                                               VerticalAlignment="Center"
                                               Background="{Binding ColorHex, Converter={StaticResource HexToBrushConverter}}"
-                                              CornerRadius="7" />
+                                              CornerRadius="{StaticResource M3CornerFull}" />
 
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
                                             <TextBlock
-                                                      FontSize="{StaticResource MediumTextFontSize}"
-                                                      FontWeight="Bold"
+                                                      Classes="title-medium emphasized"
                                                       Text="{Binding Name}" />
                                             <Border
-                                                      Padding="6,1"
+                                                      Padding="8,2"
                                                       VerticalAlignment="Center"
-                                                      Background="{DynamicResource MaterialDividerBrush}"
-                                                      CornerRadius="4"
+                                                      Background="{DynamicResource M3SecondaryContainerBrush}"
+                                                      CornerRadius="{StaticResource M3CornerSmall}"
                                                       IsVisible="{Binding Dosage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                                <TextBlock FontSize="{StaticResource SmallTextFontSize}" Text="{Binding Dosage}" />
+                                                <TextBlock
+                                                          Classes="label-small"
+                                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                                          Text="{Binding Dosage}" />
                                             </Border>
                                         </StackPanel>
                                         <StackPanel
-                                                  Margin="0,2,0,0"
                                                   Orientation="Horizontal"
-                                                  Spacing="10">
+                                                  Spacing="12">
                                             <TextBlock
-                                                      FontSize="{StaticResource SmallTextFontSize}"
+                                                      Classes="body-small muted"
                                                       IsVisible="{Binding Schedule, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                                       Text="{Binding Schedule}" />
                                             <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ReminderTime, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                                <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center" Kind="ClockOutline" />
-                                                <TextBlock FontSize="{StaticResource SmallTextFontSize}" VerticalAlignment="Center" Text="{Binding ReminderTime}" />
+                                                <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center" Foreground="{DynamicResource M3OnSurfaceVariantBrush}" Kind="ClockOutline" />
+                                                <TextBlock Classes="body-small muted" VerticalAlignment="Center" Text="{Binding ReminderTime}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </StackPanel>
@@ -84,24 +80,24 @@
                                               Orientation="Horizontal"
                                               Spacing="6">
                                         <Button
-                                                  Padding="8,4"
+                                                  Classes="m3-tonal"
                                                   Command="{Binding $parent[ContentPage].((vm:MedicationManagementViewModel)DataContext).RequestEditMedicationCommand}"
-                                                  CommandParameter="{Binding}"
-                                                  CornerRadius="4">
-                                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center" Kind="Pencil" />
+                                                  CommandParameter="{Binding}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Pencil" />
                                                 <TextBlock VerticalAlignment="Center" Text="Edit" />
                                             </StackPanel>
                                         </Button>
                                         <Button
-                                                  Padding="8,4"
+                                                  Classes="m3-icon"
                                                   Command="{Binding $parent[ContentPage].((vm:MedicationManagementViewModel)DataContext).DeleteMedicationCommand}"
                                                   CommandParameter="{Binding}"
-                                                  CornerRadius="4">
-                                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center" Kind="DeleteOutline" />
-                                                <TextBlock VerticalAlignment="Center" Text="Delete" />
-                                            </StackPanel>
+                                                  ToolTip.Tip="Delete">
+                                            <materialIcons:MaterialIcon
+                                                      Width="20"
+                                                      Height="20"
+                                                      Foreground="{DynamicResource M3ErrorBrush}"
+                                                      Kind="DeleteOutline" />
                                         </Button>
                                     </StackPanel>
                                 </Grid>
@@ -117,22 +113,20 @@
                       ColumnDefinitions="*,Auto">
                 <Button
                           Grid.Column="0"
-                          Padding="14,8"
-                          Command="{Binding RequestAddMedicationCommand}"
-                          CornerRadius="6"
-                          FontWeight="SemiBold">
+                          HorizontalAlignment="Left"
+                          Classes="m3-tonal"
+                          Command="{Binding RequestAddMedicationCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Plus" />
+                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Plus" />
                         <TextBlock VerticalAlignment="Center" Text="Add New Medication" />
                     </StackPanel>
                 </Button>
                 <Button
                           Grid.Column="1"
-                          Padding="16,8"
-                          Command="{Binding CloseCommand}"
-                          CornerRadius="6">
+                          Classes="m3-filled"
+                          Command="{Binding CloseCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Check" />
+                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Check" />
                         <TextBlock VerticalAlignment="Center" Text="Done" />
                     </StackPanel>
                 </Button>

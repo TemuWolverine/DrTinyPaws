@@ -13,11 +13,8 @@
           mc:Ignorable="d">
 
     <Border
-              Padding="12,10,12,8"
-              Background="{DynamicResource MaterialPaperBrush}"
-              BorderBrush="{DynamicResource MaterialDividerBrush}"
-              BorderThickness="1"
-              CornerRadius="8">
+              Padding="16,12,16,8"
+              Classes="m3-card-low">
         <Grid RowDefinitions="Auto,*">
             <!--  Week Navigation Toolbar  -->
             <Grid
@@ -26,19 +23,16 @@
                       ColumnDefinitions="Auto,*,Auto">
                 <Button
                           Grid.Column="0"
-                          Padding="8,4"
+                          Width="40"
+                          Height="40"
+                          Classes="m3-icon"
                           Command="{Binding PreviousWeekCommand}"
-                          FontSize="{StaticResource NormalTextFontSize}"
-                          FontWeight="SemiBold"
                           ToolTip.Tip="Previous Week">
-                    <StackPanel Orientation="Horizontal" Spacing="4">
-                        <materialIcons:MaterialIcon
-                                  Width="16"
-                                  Height="16"
-                                  VerticalAlignment="Center"
-                                  Kind="ChevronLeft" />
-                        <TextBlock VerticalAlignment="Center" Text="Prev" />
-                    </StackPanel>
+                    <materialIcons:MaterialIcon
+                              Width="20"
+                              Height="20"
+                              VerticalAlignment="Center"
+                              Kind="ChevronLeft" />
                 </Button>
                 <!--  Current Week Range Label  -->
                 <StackPanel
@@ -46,33 +40,29 @@
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center"
                           Orientation="Horizontal"
-                          Spacing="8">
+                          Spacing="6">
                     <TextBlock
                               VerticalAlignment="Center"
-                              FontSize="{StaticResource BodyTextFontSize}"
+                              Classes="body-medium muted"
                               Text="Week of" />
                     <TextBlock
                               VerticalAlignment="Center"
-                              FontSize="{StaticResource MediumTextFontSize}"
-                              FontWeight="Bold"
+                              Classes="title-small emphasized"
                               Text="{Binding WeekLabel}" />
                 </StackPanel>
 
                 <Button
                           Grid.Column="2"
-                          Padding="8,4"
+                          Width="40"
+                          Height="40"
+                          Classes="m3-icon"
                           Command="{Binding NextWeekCommand}"
-                          FontSize="{StaticResource NormalTextFontSize}"
-                          FontWeight="SemiBold"
                           ToolTip.Tip="Next Week">
-                    <StackPanel Orientation="Horizontal" Spacing="4">
-                        <TextBlock VerticalAlignment="Center" Text="Next" />
-                        <materialIcons:MaterialIcon
-                                  Width="16"
-                                  Height="16"
-                                  VerticalAlignment="Center"
-                                  Kind="ChevronRight" />
-                    </StackPanel>
+                    <materialIcons:MaterialIcon
+                              Width="20"
+                              Height="20"
+                              VerticalAlignment="Center"
+                              Kind="ChevronRight" />
                 </Button>
             </Grid>
 

@@ -1,177 +1,451 @@
-<DrawerPage
+<UserControl
           x:Class="DrTinyPaws.Views.MainView"
           xmlns="https://github.com/avaloniaui"
           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:chrome="using:Avalonia.Controls.Chrome"
           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
           xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-          xmlns:rxui="http://reactiveui.net"
           xmlns:views="using:DrTinyPaws.Views"
           xmlns:vm="using:DrTinyPaws.ViewModels"
           d:DesignHeight="700"
           d:DesignWidth="950"
           x:DataType="vm:MainViewModel"
-          DrawerBackground="{DynamicResource MaterialPaperBrush}"
-          DrawerBehavior="Flyout"
-          DrawerLength="270"
-          DrawerPlacement="Left"
-          IsOpen="{Binding IsDrawerOpen, Mode=TwoWay}"
+          Background="{DynamicResource M3SurfaceBrush}"
+          Foreground="{DynamicResource M3OnSurfaceBrush}"
           TopLevel.AutoSafeAreaPadding="True"
           mc:Ignorable="d">
 
-    <!--  Slide-out Navigation Drawer  -->
-    <DrawerPage.Drawer>
+    <Grid
+              x:Name="RootGrid"
+              ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,*,Auto">
+
+        <!--  Desktop draggable title bar strip (transparent, keeps window movable)  -->
         <Border
-                  Padding="16,0,16,16"
-                  Background="{DynamicResource MaterialPaperBrush}"
-                  BorderBrush="{DynamicResource MaterialDividerBrush}"
-                  BorderThickness="0,0,1,0">
+                  x:Name="DesktopTitleBar"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  Grid.ColumnSpan="2"
+                  Height="32"
+                  Background="Transparent"
+                  chrome:WindowDecorationProperties.ElementRole="TitleBar" />
+
+        <!--  =============================================================  -->
+        <!--  M3 Expressive Navigation Rail (Medium / Expanded >= 600dp)     -->
+        <!--  =============================================================  -->
+        <Border
+                  x:Name="NavRail"
+                  Grid.Row="1"
+                  Grid.Column="0"
+                  MinWidth="84"
+                  Padding="8,12"
+                  Background="{DynamicResource M3SurfaceContainerBrush}">
             <Grid RowDefinitions="Auto,*,Auto">
-                <!--  Drawer Header / App Branding  -->
+                <!--  App Brand / Rail Header  -->
                 <StackPanel
                           Grid.Row="0"
-                          Margin="0,0,0,20"
-                          Spacing="6">
-                    <StackPanel Orientation="Horizontal" Spacing="10">
+                          Margin="0,4,0,20"
+                          HorizontalAlignment="Center"
+                          Spacing="4">
+                    <Border
+                              Width="48"
+                              Height="48"
+                              Background="{DynamicResource M3PrimaryContainerBrush}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
                         <materialIcons:MaterialIcon
-                                  Width="26"
-                                  Height="26"
+                                  Width="24"
+                                  Height="24"
+                                  HorizontalAlignment="Center"
                                   VerticalAlignment="Center"
-                                  Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                  Foreground="{DynamicResource M3OnPrimaryContainerBrush}"
                                   Kind="Pill" />
-                        <TextBlock
-                                  VerticalAlignment="Center"
-                                  FontSize="{StaticResource HeaderFontSize}"
-                                  FontWeight="Bold"
-                                  Text="DrTinyPaws" />
-                    </StackPanel>
-                    <TextBlock
-                              FontSize="{StaticResource SmallTextFontSize}"
-                              Opacity="0.7"
-                              Text="Medication Intake Tracker" />
-                    <Separator Margin="0,12,0,0" />
+                    </Border>
                 </StackPanel>
 
-                <!--  Navigation Menu Items  -->
-                <ScrollViewer Grid.Row="1">
-                    <StackPanel Spacing="6">
-                        <!--  Dashboard  -->
-                        <Button
-                                  Padding="12,10"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Left"
-                                  Classes="flat"
-                                  Command="{Binding NavigateToDashboardCommand}"
-                                  CornerRadius="6">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <materialIcons:MaterialIcon
-                                          Width="20"
-                                          Height="20"
-                                          VerticalAlignment="Center"
-                                          Kind="ViewDashboard" />
+                <!--  Rail Destinations  -->
+                <StackPanel
+                          Grid.Row="1"
+                          VerticalAlignment="Top"
+                          Spacing="8">
+                    <!--  Dashboard  -->
+                    <Button
+                              HorizontalAlignment="Stretch"
+                              Classes="m3-nav-item"
+                              Command="{Binding NavigateToDashboardCommand}">
+                        <Border
+                                  MinWidth="68"
+                                  Padding="10,8"
+                                  Classes="m3-nav-indicator"
+                                  Classes.active="{Binding IsDashboardActive}"
+                                  CornerRadius="{StaticResource M3CornerLarge}">
+                            <StackPanel Spacing="4">
+                                <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                              IsVisible="{Binding !IsDashboardActive}"
+                                              Kind="ViewDashboardOutline" />
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                              IsVisible="{Binding IsDashboardActive}"
+                                              Kind="ViewDashboard" />
+                                </Panel>
                                 <TextBlock
-                                          VerticalAlignment="Center"
-                                          FontSize="{StaticResource MediumTextFontSize}"
-                                          FontWeight="SemiBold"
+                                          HorizontalAlignment="Center"
+                                          Classes="label-medium"
+                                          Classes.emphasized="{Binding IsDashboardActive}"
                                           Text="Dashboard" />
                             </StackPanel>
-                        </Button>
+                        </Border>
+                    </Button>
 
-                        <!--  Log Intake  -->
-                        <Button
-                                  Padding="12,10"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Left"
-                                  Classes="flat"
-                                  Command="{Binding NavigateToTakeMedicationCommand}"
-                                  CornerRadius="6">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <materialIcons:MaterialIcon
-                                          Width="20"
-                                          Height="20"
-                                          VerticalAlignment="Center"
-                                          Kind="PlusCircleOutline" />
+                    <!--  Log Intake  -->
+                    <Button
+                              HorizontalAlignment="Stretch"
+                              Classes="m3-nav-item"
+                              Command="{Binding NavigateToTakeMedicationCommand}">
+                        <Border
+                                  MinWidth="68"
+                                  Padding="10,8"
+                                  Classes="m3-nav-indicator"
+                                  Classes.active="{Binding IsLogIntakeActive}"
+                                  CornerRadius="{StaticResource M3CornerLarge}">
+                            <StackPanel Spacing="4">
+                                <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                              IsVisible="{Binding !IsLogIntakeActive}"
+                                              Kind="PlusCircleOutline" />
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                              IsVisible="{Binding IsLogIntakeActive}"
+                                              Kind="PlusCircle" />
+                                </Panel>
                                 <TextBlock
-                                          VerticalAlignment="Center"
-                                          FontSize="{StaticResource MediumTextFontSize}"
-                                          FontWeight="SemiBold"
-                                          Text="Log Intake" />
+                                          HorizontalAlignment="Center"
+                                          Classes="label-medium"
+                                          Classes.emphasized="{Binding IsLogIntakeActive}"
+                                          Text="Log" />
                             </StackPanel>
-                        </Button>
+                        </Border>
+                    </Button>
 
-                        <!--  Medications  -->
-                        <Button
-                                  Padding="12,10"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Left"
-                                  Classes="flat"
-                                  Command="{Binding NavigateToMedicationsCommand}"
-                                  CornerRadius="6">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <materialIcons:MaterialIcon
-                                          Width="20"
-                                          Height="20"
-                                          VerticalAlignment="Center"
-                                          Kind="PillMultiple" />
+                    <!--  Medications  -->
+                    <Button
+                              HorizontalAlignment="Stretch"
+                              Classes="m3-nav-item"
+                              Command="{Binding NavigateToMedicationsCommand}">
+                        <Border
+                                  MinWidth="68"
+                                  Padding="10,8"
+                                  Classes="m3-nav-indicator"
+                                  Classes.active="{Binding IsMedicationsActive}"
+                                  CornerRadius="{StaticResource M3CornerLarge}">
+                            <StackPanel Spacing="4">
+                                <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                              IsVisible="{Binding !IsMedicationsActive}"
+                                              Kind="Pill" />
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                              IsVisible="{Binding IsMedicationsActive}"
+                                              Kind="PillMultiple" />
+                                </Panel>
                                 <TextBlock
-                                          VerticalAlignment="Center"
-                                          FontSize="{StaticResource MediumTextFontSize}"
-                                          FontWeight="SemiBold"
-                                          Text="Medications" />
+                                          HorizontalAlignment="Center"
+                                          Classes="label-medium"
+                                          Classes.emphasized="{Binding IsMedicationsActive}"
+                                          Text="Meds" />
                             </StackPanel>
-                        </Button>
+                        </Border>
+                    </Button>
 
-                        <!--  Group Presets  -->
-                        <Button
-                                  Padding="12,10"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Left"
-                                  Classes="flat"
-                                  Command="{Binding NavigateToGroupPresetsCommand}"
-                                  CornerRadius="6">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <materialIcons:MaterialIcon
-                                          Width="20"
-                                          Height="20"
-                                          VerticalAlignment="Center"
-                                          Kind="FolderMultipleOutline" />
+                    <!--  Group Presets  -->
+                    <Button
+                              HorizontalAlignment="Stretch"
+                              Classes="m3-nav-item"
+                              Command="{Binding NavigateToGroupPresetsCommand}">
+                        <Border
+                                  MinWidth="68"
+                                  Padding="10,8"
+                                  Classes="m3-nav-indicator"
+                                  Classes.active="{Binding IsGroupPresetsActive}"
+                                  CornerRadius="{StaticResource M3CornerLarge}">
+                            <StackPanel Spacing="4">
+                                <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                              IsVisible="{Binding !IsGroupPresetsActive}"
+                                              Kind="FolderMultipleOutline" />
+                                    <materialIcons:MaterialIcon
+                                              Width="22"
+                                              Height="22"
+                                              Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                              IsVisible="{Binding IsGroupPresetsActive}"
+                                              Kind="FolderMultiple" />
+                                </Panel>
                                 <TextBlock
-                                          VerticalAlignment="Center"
-                                          FontSize="{StaticResource MediumTextFontSize}"
-                                          FontWeight="SemiBold"
-                                          Text="Group Presets" />
+                                          HorizontalAlignment="Center"
+                                          Classes="label-medium"
+                                          Classes.emphasized="{Binding IsGroupPresetsActive}"
+                                          Text="Presets" />
                             </StackPanel>
-                        </Button>
+                        </Border>
+                    </Button>
+                </StackPanel>
 
-                        <!--  Settings  -->
-                        <Button
-                                  Padding="12,10"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Left"
-                                  Classes="flat"
-                                  Command="{Binding NavigateToSettingsCommand}"
-                                  CornerRadius="6">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
+                <!--  Settings anchored at bottom of rail  -->
+                <Button
+                          Grid.Row="2"
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToSettingsCommand}">
+                    <Border
+                              MinWidth="68"
+                              Padding="10,8"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsSettingsActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="4">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <materialIcons:MaterialIcon
-                                          Width="20"
-                                          Height="20"
-                                          VerticalAlignment="Center"
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsSettingsActive}"
                                           Kind="CogOutline" />
-                                <TextBlock
-                                          VerticalAlignment="Center"
-                                          FontSize="{StaticResource MediumTextFontSize}"
-                                          FontWeight="SemiBold"
-                                          Text="Settings &amp; Sync" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-                </ScrollViewer>
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsSettingsActive}"
+                                          Kind="Cog" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsSettingsActive}"
+                                      Text="Settings" />
+                        </StackPanel>
+                    </Border>
+                </Button>
             </Grid>
         </Border>
-    </DrawerPage.Drawer>
 
-    <!--  Main Content Area  -->
-    <NavigationPage x:Name="NavPage">
-        <views:DashboardView DataContext="{Binding $parent[DrawerPage].((vm:MainViewModel)DataContext).Dashboard}" />
-    </NavigationPage>
-</DrawerPage>
+        <!--  =============================================================  -->
+        <!--  Main Content Area (Peer Sections via CrossFade)                -->
+        <!--  =============================================================  -->
+        <TransitioningContentControl
+                  x:Name="SectionHost"
+                  Grid.Row="1"
+                  Grid.Column="1"
+                  Background="{DynamicResource M3SurfaceBrush}">
+            <TransitioningContentControl.PageTransition>
+                <CrossFade Duration="0:0:0.16" />
+            </TransitioningContentControl.PageTransition>
+            <NavigationPage x:Name="DashboardNavPage" Background="{DynamicResource M3SurfaceBrush}">
+                <views:DashboardView DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Dashboard}" />
+            </NavigationPage>
+        </TransitioningContentControl>
+
+        <!--  =============================================================  -->
+        <!--  M3 Expressive Flexible Navigation Bar (Compact < 600dp)        -->
+        <!--  =============================================================  -->
+        <Border
+                  x:Name="NavBar"
+                  Grid.Row="2"
+                  Grid.Column="0"
+                  Grid.ColumnSpan="2"
+                  MinHeight="68"
+                  Padding="4,6"
+                  Background="{DynamicResource M3SurfaceContainerBrush}"
+                  IsVisible="False">
+            <UniformGrid Columns="5">
+                <!--  Dashboard  -->
+                <Button
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToDashboardCommand}">
+                    <Border
+                              Padding="12,6"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsDashboardActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="2">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsDashboardActive}"
+                                          Kind="ViewDashboardOutline" />
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsDashboardActive}"
+                                          Kind="ViewDashboard" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsDashboardActive}"
+                                      Text="Home" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <!--  Log Intake  -->
+                <Button
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToTakeMedicationCommand}">
+                    <Border
+                              Padding="12,6"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsLogIntakeActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="2">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsLogIntakeActive}"
+                                          Kind="PlusCircleOutline" />
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsLogIntakeActive}"
+                                          Kind="PlusCircle" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsLogIntakeActive}"
+                                      Text="Log" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <!--  Medications  -->
+                <Button
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToMedicationsCommand}">
+                    <Border
+                              Padding="12,6"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsMedicationsActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="2">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsMedicationsActive}"
+                                          Kind="Pill" />
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsMedicationsActive}"
+                                          Kind="PillMultiple" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsMedicationsActive}"
+                                      Text="Meds" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <!--  Group Presets  -->
+                <Button
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToGroupPresetsCommand}">
+                    <Border
+                              Padding="12,6"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsGroupPresetsActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="2">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsGroupPresetsActive}"
+                                          Kind="FolderMultipleOutline" />
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsGroupPresetsActive}"
+                                          Kind="FolderMultiple" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsGroupPresetsActive}"
+                                      Text="Presets" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <!--  Settings  -->
+                <Button
+                          HorizontalAlignment="Stretch"
+                          Classes="m3-nav-item"
+                          Command="{Binding NavigateToSettingsCommand}">
+                    <Border
+                              Padding="12,6"
+                              Classes="m3-nav-indicator"
+                              Classes.active="{Binding IsSettingsActive}"
+                              CornerRadius="{StaticResource M3CornerLarge}">
+                        <StackPanel Spacing="2">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                          IsVisible="{Binding !IsSettingsActive}"
+                                          Kind="CogOutline" />
+                                <materialIcons:MaterialIcon
+                                          Width="22"
+                                          Height="22"
+                                          Foreground="{DynamicResource M3OnSecondaryContainerBrush}"
+                                          IsVisible="{Binding IsSettingsActive}"
+                                          Kind="Cog" />
+                            </Panel>
+                            <TextBlock
+                                      HorizontalAlignment="Center"
+                                      Classes="label-medium"
+                                      Classes.emphasized="{Binding IsSettingsActive}"
+                                      Text="Settings" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </UniformGrid>
+        </Border>
+    </Grid>
+</UserControl>

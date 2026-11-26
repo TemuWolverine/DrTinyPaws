@@ -1,3 +1,4 @@
+using Avalonia.Input;
 using DrTinyPaws.ViewModels;
 
 namespace DrTinyPaws.Views;
@@ -9,11 +10,8 @@ public partial class DashboardView : ReactiveContentPage<DashboardViewModel>
         InitializeComponent();
     }
 
-    private void OnQuickAddMenuItemClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void OnEditDialogScrimPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-        {
-            QuickAddFabButton.Flyout?.Hide();
-        });
+        (DataContext as DashboardViewModel)?.CancelEditIntakeTime();
     }
 }

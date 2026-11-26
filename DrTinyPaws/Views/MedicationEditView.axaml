@@ -9,7 +9,6 @@
           d:DesignHeight="700"
           d:DesignWidth="680"
           x:DataType="vm:MedicationEditViewModel"
-          Header="Medication Details"
           mc:Ignorable="d">
 
     <ScrollViewer Margin="16,12">
@@ -20,34 +19,32 @@
                 <TextBlock
                           Grid.Column="1"
                           VerticalAlignment="Center"
-                          FontSize="{StaticResource HeaderFontSize}"
-                          FontWeight="Bold"
+                          Classes="headline-small emphasized"
                           IsVisible="{Binding !IsEditing}"
                           Text="Define Medication" />
                 <TextBlock
                           Grid.Column="1"
                           VerticalAlignment="Center"
-                          FontSize="{StaticResource HeaderFontSize}"
-                          FontWeight="Bold"
+                          Classes="headline-small emphasized"
                           IsVisible="{Binding IsEditing}"
                           Text="Edit Medication" />
             </Grid>
 
             <!--  Name  -->
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold" Text="Medication Name *" />
+                <TextBlock Classes="label-large emphasized" Text="Medication Name *" />
                 <TextBox PlaceholderText="e.g. Panadeine, Amoxicillin" Text="{Binding Name}" />
             </StackPanel>
 
             <!--  Dosage (Optional)  -->
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold" Text="Dosage (optional)" />
+                <TextBlock Classes="label-large emphasized" Text="Dosage (optional)" />
                 <TextBox PlaceholderText="e.g. 500mg, 10ml, 1 tablet" Text="{Binding Dosage}" />
             </StackPanel>
 
             <!--  Colour Selection  -->
             <StackPanel Spacing="6">
-                <TextBlock FontWeight="SemiBold" Text="Color Identifier *" />
+                <TextBlock Classes="label-large emphasized" Text="Color Identifier *" />
                 <ItemsControl ItemsSource="{Binding AvailableColors}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -58,35 +55,36 @@
                         <DataTemplate x:DataType="x:String">
                             <Button
                                       Margin="3"
-                                      Padding="2"
-                                      BorderThickness="0"
+                                      Padding="4"
+                                      Classes="m3-icon"
                                       Command="{Binding $parent[ContentPage].((vm:MedicationEditViewModel)DataContext).SelectColorCommand}"
                                       CommandParameter="{Binding}">
                                 <Border
-                                          Width="28"
-                                          Height="28"
+                                          Width="32"
+                                          Height="32"
                                           Background="{Binding Converter={StaticResource HexToBrushConverter}}"
+                                          BorderBrush="{DynamicResource M3OutlineVariantBrush}"
                                           BorderThickness="1"
-                                          CornerRadius="14" />
+                                          CornerRadius="{StaticResource M3CornerFull}" />
                             </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <!--  Custom Hex preview  -->
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock VerticalAlignment="Center" Text="Selected:" />
+                    <TextBlock VerticalAlignment="Center" Classes="body-medium muted" Text="Selected:" />
                     <Border
-                              Width="20"
-                              Height="20"
+                              Width="24"
+                              Height="24"
                               Background="{Binding ColorHex, Converter={StaticResource HexToBrushConverter}}"
-                              CornerRadius="4" />
-                    <TextBox Width="100" Text="{Binding ColorHex}" />
+                              CornerRadius="{StaticResource M3CornerFull}" />
+                    <TextBox Width="110" Text="{Binding ColorHex}" />
                 </StackPanel>
             </StackPanel>
 
             <!--  Schedule (Optional)  -->
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold" Text="Schedule (optional)" />
+                <TextBlock Classes="label-large emphasized" Text="Schedule (optional)" />
                 <ComboBox
                           HorizontalAlignment="Stretch"
                           ItemsSource="{Binding CommonSchedules}"
@@ -95,53 +93,52 @@
 
             <!--  Reminder Time (Optional)  -->
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold" Text="Reminder Time (optional, format HH:mm)" />
+                <TextBlock Classes="label-large emphasized" Text="Reminder Time (optional, format HH:mm)" />
                 <TextBox PlaceholderText="e.g. 08:00 or 20:30" Text="{Binding ReminderTime}" />
             </StackPanel>
 
             <!--  Notes  -->
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold" Text="Instructions / Notes (optional)" />
+                <TextBlock Classes="label-large emphasized" Text="Instructions / Notes (optional)" />
                 <TextBox PlaceholderText="e.g. Take with food" Text="{Binding Notes}" />
             </StackPanel>
 
             <!--  Error message  -->
-            <TextBlock IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorMessage}" />
+            <TextBlock
+                      Classes="body-medium"
+                      Foreground="{DynamicResource M3ErrorBrush}"
+                      IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                      Text="{Binding ErrorMessage}" />
 
             <!--  Action buttons  -->
-            <Grid Margin="0,10,0,0" ColumnDefinitions="*,Auto,Auto">
+            <Grid Margin="0,12,0,0" ColumnDefinitions="*,Auto,Auto">
                 <Button
                           Grid.Column="1"
-                          Margin="0,0,8,0"
-                          Padding="16,8"
-                          Command="{Binding CancelCommand}"
-                          CornerRadius="6">
+                          Margin="0,0,10,0"
+                          Classes="m3-outlined"
+                          Command="{Binding CancelCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="Close" />
+                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="Close" />
                         <TextBlock VerticalAlignment="Center" Text="Cancel" />
                     </StackPanel>
                 </Button>
                 <Button
                           Grid.Column="2"
-                          Padding="16,8"
+                          Classes="m3-filled"
                           Command="{Binding SaveCommand}"
-                          CornerRadius="6"
-                          FontWeight="Bold"
                           IsVisible="{Binding !IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Save Medication" />
                     </StackPanel>
                 </Button>
                 <Button
                           Grid.Column="2"
-                          Padding="16,8"
+                          Classes="m3-filled"
                           Command="{Binding SaveCommand}"
-                          CornerRadius="6"
-                          FontWeight="Bold"
                           IsVisible="{Binding IsEditing}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center" Kind="ContentSaveOutline" />
+                        <materialIcons:MaterialIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ContentSaveOutline" />
                         <TextBlock VerticalAlignment="Center" Text="Update Medication" />
                     </StackPanel>
                 </Button>

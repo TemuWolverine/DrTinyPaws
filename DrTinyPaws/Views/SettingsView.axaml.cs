@@ -3,7 +3,6 @@ using System.IO;
 using System.Reactive.Disposables;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
-using Avalonia.ReactiveUI;
 using ReactiveUI;
 using DrTinyPaws.ViewModels;
 
@@ -16,7 +15,7 @@ public partial class SettingsView : ReactiveContentPage<SettingsViewModel>
         InitializeComponent();
         this.WhenActivated(disposables =>
         {
-            if (ViewModel == null) 
+            if (ViewModel == null)
                 return;
 
             ViewModel.OpenPillLoggerFileDialog.RegisterHandler(async interaction =>

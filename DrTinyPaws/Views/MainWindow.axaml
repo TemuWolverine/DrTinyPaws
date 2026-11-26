@@ -6,7 +6,7 @@
           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
           xmlns:views="using:DrTinyPaws.Views"
           xmlns:vm="using:DrTinyPaws.ViewModels"
-          Title="DrTinyPaws1234"
+          Title="DrTinyPaws"
           Width="960"
           Height="700"
           MinWidth="450"
@@ -17,7 +17,6 @@
           ExtendClientAreaToDecorationsHint="True"
           Icon="/Assets/avalonia-logo.ico"
           WindowDecorations="Full"
-          
           WindowStartupLocation="CenterScreen"
           mc:Ignorable="d">
     <views:MainView Margin="0,0,0,0" />

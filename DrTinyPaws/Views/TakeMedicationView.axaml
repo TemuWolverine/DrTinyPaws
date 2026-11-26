@@ -10,7 +10,6 @@
           d:DesignHeight="700"
           d:DesignWidth="680"
           x:DataType="vm:TakeMedicationViewModel"
-          Header="Record Medication Intake"
           mc:Ignorable="d">
 
     <Grid Margin="16,12" RowDefinitions="Auto, Auto,*,Auto,Auto">
@@ -35,7 +34,8 @@
 
         <TextBlock
                   Grid.Row="1"
-                  Margin="0,10,0,5"
+                  Margin="0,14,0,8"
+                  Classes="title-small emphasized"
                   Text="Choose Medication(s)" />
 
         <!--  Medication Selection List with Steppers  -->
@@ -47,33 +47,29 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:TakeMedicationEntryItem">
                         <Border
-                                  Margin="0,0,0,6"
-                                  Padding="10,6"
-                                  Background="{DynamicResource MaterialPaperBrush}"
-                                  BorderBrush="{DynamicResource MaterialDividerBrush}"
-                                  BorderThickness="1"
-                                  CornerRadius="6">
+                                  Margin="0,0,0,8"
+                                  Padding="12,10"
+                                  Classes="m3-card-low">
                             <Grid ColumnDefinitions="Auto,*,Auto">
                                 <CheckBox
                                           Grid.Column="0"
                                           Margin="0,0,8,0"
                                           VerticalAlignment="Center"
                                           IsChecked="{Binding IsSelected}" />
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
                                         <Ellipse
-                                                  Width="10"
-                                                  Height="10"
+                                                  Width="12"
+                                                  Height="12"
                                                   VerticalAlignment="Center"
                                                   Fill="{Binding Medication.ColorHex, Converter={StaticResource HexToBrushConverter}}" />
                                         <TextBlock
-                                                  FontSize="{StaticResource BodyTextFontSize}"
-                                                  FontWeight="SemiBold"
+                                                  Classes="title-small emphasized"
                                                   Text="{Binding Medication.Name}" />
                                     </StackPanel>
                                     <TextBlock
-                                              Margin="16,0,0,0"
-                                              FontSize="{StaticResource SmallTextFontSize}"
+                                              Margin="20,0,0,0"
+                                              Classes="body-small muted"
                                               IsVisible="{Binding Medication.Dosage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                               Text="{Binding Medication.Dosage}" />
                                 </StackPanel>
@@ -84,27 +80,29 @@
                                           Orientation="Horizontal"
                                           Spacing="4">
                                     <Button
-                                              Padding="6,4"
-                                              Command="{Binding DecrementCommand}"
-                                              CornerRadius="4">
+                                              Width="40"
+                                              Height="40"
+                                              Classes="m3-icon"
+                                              Command="{Binding DecrementCommand}">
                                         <materialIcons:MaterialIcon
-                                                  Width="14"
-                                                  Height="14"
+                                                  Width="18"
+                                                  Height="18"
                                                   Kind="Minus" />
                                     </Button>
                                     <TextBlock
                                               Width="28"
                                               VerticalAlignment="Center"
-                                              FontWeight="Bold"
+                                              Classes="title-medium emphasized"
                                               Text="{Binding Quantity}"
                                               TextAlignment="Center" />
                                     <Button
-                                              Padding="6,4"
-                                              Command="{Binding IncrementCommand}"
-                                              CornerRadius="4">
+                                              Width="40"
+                                              Height="40"
+                                              Classes="m3-icon"
+                                              Command="{Binding IncrementCommand}">
                                         <materialIcons:MaterialIcon
-                                                  Width="14"
-                                                  Height="14"
+                                                  Width="18"
+                                                  Height="18"
                                                   Kind="Plus" />
                                     </Button>
                                 </StackPanel>
@@ -121,49 +119,42 @@
                   Margin="0,0,0,16"
                   Spacing="10">
 
-
             <!--  Save as group option button  -->
             <Button
-                      Padding="0"
                       HorizontalAlignment="Left"
-                      BorderThickness="0"
-                      Classes="flat"
+                      Classes="m3-text"
                       Command="{Binding ToggleCreateGroupCommand}">
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="8">
                     <materialIcons:MaterialIcon
-                              Width="16"
-                              Height="16"
+                              Width="18"
+                              Height="18"
                               VerticalAlignment="Center"
-                              Foreground="{DynamicResource PrimaryHueMidBrush}"
+                              Foreground="{DynamicResource M3PrimaryBrush}"
                               Kind="BookmarkPlusOutline" />
                     <TextBlock
                               VerticalAlignment="Center"
-                              Text="Save this selection as a Group Preset / Shortcut"
-                              TextDecorations="Underline" />
+                              Classes="label-large"
+                              Foreground="{DynamicResource M3PrimaryBrush}"
+                              Text="Save selection as Group Preset" />
                 </StackPanel>
             </Button>
 
             <!--  Save group expansion panel  -->
             <Border
                       Margin="0,4,0,0"
-                      Padding="10"
-                      Background="{DynamicResource MaterialPaperBrush}"
-                      BorderBrush="{DynamicResource MaterialDividerBrush}"
-                      BorderThickness="1"
-                      CornerRadius="6"
+                      Classes="m3-card-low"
                       IsVisible="{Binding ShowCreateGroupPanel}">
-                <StackPanel Spacing="6">
-                    <TextBlock FontWeight="SemiBold" Text="Group Name (e.g. 'Morning Dose'):" />
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="title-small emphasized" Text="Group Name (e.g. 'Morning Dose')" />
                     <TextBox PlaceholderText="Preset name" Text="{Binding NewGroupName}" />
                     <Button
-                              Padding="10,4"
                               HorizontalAlignment="Right"
-                              Command="{Binding SaveSelectionAsGroupCommand}"
-                              CornerRadius="4">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                              Classes="m3-tonal"
+                              Command="{Binding SaveSelectionAsGroupCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
                             <materialIcons:MaterialIcon
-                                      Width="16"
-                                      Height="16"
+                                      Width="18"
+                                      Height="18"
                                       VerticalAlignment="Center"
                                       Kind="ContentSaveOutline" />
                             <TextBlock VerticalAlignment="Center" Text="Save Group Preset" />
@@ -174,23 +165,23 @@
 
             <!--  Error message if any  -->
             <TextBlock
-                      FontSize="{StaticResource NormalTextFontSize}"
+                      Classes="body-medium"
+                      Foreground="{DynamicResource M3ErrorBrush}"
                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                       Text="{Binding ErrorMessage}" />
         </StackPanel>
 
-        <!--  Footer Buttons  -->
+        <!--  Footer Buttons (Lower emphasis left, Filled primary right)  -->
         <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto">
             <Button
                       Grid.Column="1"
-                      Margin="0,0,8,0"
-                      Padding="16,8"
-                      Command="{Binding CancelCommand}"
-                      CornerRadius="6">
+                      Margin="0,0,10,0"
+                      Classes="m3-outlined"
+                      Command="{Binding CancelCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <materialIcons:MaterialIcon
-                              Width="16"
-                              Height="16"
+                              Width="18"
+                              Height="18"
                               VerticalAlignment="Center"
                               Kind="Close" />
                     <TextBlock VerticalAlignment="Center" Text="Cancel" />
@@ -199,10 +190,8 @@
 
             <Button
                       Grid.Column="2"
-                      Padding="18,8"
-                      Command="{Binding RecordDoseCommand}"
-                      CornerRadius="6"
-                      FontWeight="Bold">
+                      Classes="m3-filled"
+                      Command="{Binding RecordDoseCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <materialIcons:MaterialIcon
                               Width="18"

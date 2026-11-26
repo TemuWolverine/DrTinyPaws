@@ -1,4 +1,3 @@
-using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -6,6 +5,7 @@ using DrTinyPaws.ViewModels;
 using DrTinyPaws.Views;
 using ReactiveUI;
 using Splat;
+using System;
 
 namespace DrTinyPaws;
 
@@ -56,6 +56,7 @@ public partial class App : Application
             }
 
             base.OnFrameworkInitializationCompleted();
+            _ = DrTinyPaws.Services.ServiceLocator.SyncService.InitializeAsync();
         }
         catch (Exception ex)
         {
