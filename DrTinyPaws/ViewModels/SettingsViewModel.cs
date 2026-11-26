@@ -205,7 +205,7 @@ public partial class SettingsViewModel : ViewModelBase
         }
 
         IsSyncing = true;
-        SyncStatusMessage = "Waiting for Nextcloud browser approval...";
+        SyncStatusMessage = "Approve access in your browser, then return to DrTinyPaws...";
         try
         {
             await _syncService.Nextcloud.ConnectWithLoginFlowAsync(NextcloudServerUrl);
@@ -350,6 +350,28 @@ public partial class SettingsViewModel : ViewModelBase
 
     private void ApplySyncStatus(SyncStatus status)
     {
+        if (Avalonia.Application.Current != null && !Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplySyncStatus(status));
+            return;
+        }
+
+        if (_syncService.ActiveProviderKind == SyncProviderKind.Nextcloud && _syncService.Nextcloud.IsConfigured)
+        {
+            if (SelectedSyncProvider != SyncProviderKind.Nextcloud)
+            {
+                SelectedSyncProvider = SyncProviderKind.Nextcloud;
+            }
+            if (string.IsNullOrEmpty(NextcloudServerUrl))
+            {
+                NextcloudServerUrl = _syncService.Nextcloud.ServerUrl;
+            }
+            if (string.IsNullOrEmpty(NextcloudUsername))
+            {
+                NextcloudUsername = _syncService.Nextcloud.Username;
+            }
+        }
+
         IsSyncing = status.State == SyncState.Syncing;
         SyncStatusMessage = status.Message;
         LastSyncedText = status.LastSyncedAtUtc.HasValue

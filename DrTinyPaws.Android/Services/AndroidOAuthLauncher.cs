@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Android.App;
 using Android.Content;
 using DrTinyPaws.Services.Sync;
 
@@ -10,11 +9,11 @@ namespace DrTinyPaws.Android.Services;
 public class AndroidOAuthLauncher : IOAuthLauncher
 {
     private static TaskCompletionSource<Uri>? _pendingAuthTcs;
-    private readonly Activity _activity;
+    private readonly Context _context;
 
-    public AndroidOAuthLauncher(Activity activity)
+    public AndroidOAuthLauncher(Context context)
     {
-        _activity = activity;
+        _context = context;
     }
 
     public Uri CreateRedirectUri() => new("drtinypaws://oauth2redirect");
@@ -33,7 +32,7 @@ public class AndroidOAuthLauncher : IOAuthLauncher
     {
         var intent = new Intent(Intent.ActionView, global::Android.Net.Uri.Parse(url.ToString()));
         intent.AddFlags(ActivityFlags.NewTask);
-        _activity.StartActivity(intent);
+        _context.StartActivity(intent);
         return Task.CompletedTask;
     }
 

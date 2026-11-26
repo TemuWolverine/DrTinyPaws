@@ -162,75 +162,57 @@
                                                   Padding="12,10"
                                                   Background="{DynamicResource M3SurfaceContainerBrush}"
                                                   CornerRadius="{StaticResource M3CornerMedium}">
-                                            <Grid ColumnDefinitions="*,Auto">
-                                                <Button
-                                                          Grid.Column="0"
-                                                          HorizontalAlignment="Stretch"
-                                                          Classes="m3-intake-row"
-                                                          Command="{Binding $parent[ContentPage].((vm:DashboardViewModel)DataContext).BeginEditIntakeTimeCommand}"
-                                                          CommandParameter="{Binding}"
-                                                          ToolTip.Tip="Click or tap to edit logged time">
-                                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <Button
+                                                      HorizontalAlignment="Stretch"
+                                                      Classes="m3-intake-row"
+                                                      Command="{Binding $parent[ContentPage].((vm:DashboardViewModel)DataContext).BeginEditIntakeTimeCommand}"
+                                                      CommandParameter="{Binding}"
+                                                      ToolTip.Tip="Click or tap to edit log entry">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
 
-                                                        <!--  Medication Color Indicator  -->
-                                                        <Border
-                                                                  Grid.Column="0"
-                                                                  Width="44"
-                                                                  Height="44"
-                                                                  Margin="0,0,12,0"
-                                                                  VerticalAlignment="Center"
-                                                                  Background="{Binding MedicationColorHex, Converter={StaticResource HexToBrushConverter}}"
-                                                                  CornerRadius="{StaticResource M3CornerFull}">
-                                                            <TextBlock
-                                                                      HorizontalAlignment="Center"
-                                                                      VerticalAlignment="Center"
-                                                                      Classes="title-medium emphasized"
-                                                                      Foreground="White"
-                                                                      Text="{Binding Quantity}" />
-                                                        </Border>
-
-                                                        <!--  Medication Name & Dosage  -->
-                                                        <StackPanel
-                                                                  Grid.Column="1"
-                                                                  VerticalAlignment="Center"
-                                                                  Orientation="Vertical"
-                                                                  Spacing="2">
-                                                            <TextBlock
-                                                                      Classes="title-small emphasized"
-                                                                      Text="{Binding MedicationName}" />
-
-                                                            <TextBlock
-                                                                      Classes="body-small muted"
-                                                                      IsVisible="{Binding MedicationDosage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                                                      Text="{Binding MedicationDosage}" />
-                                                        </StackPanel>
-
-                                                        <!--  Timestamp  -->
+                                                    <!--  Medication Color Indicator  -->
+                                                    <Border
+                                                              Grid.Column="0"
+                                                              Width="44"
+                                                              Height="44"
+                                                              Margin="0,0,12,0"
+                                                              VerticalAlignment="Center"
+                                                              Background="{Binding MedicationColorHex, Converter={StaticResource HexToBrushConverter}}"
+                                                              CornerRadius="{StaticResource M3CornerFull}">
                                                         <TextBlock
-                                                                  Grid.Column="2"
-                                                                  Margin="8,0,4,0"
+                                                                  HorizontalAlignment="Center"
                                                                   VerticalAlignment="Center"
-                                                                  Classes="label-medium muted"
-                                                                  Text="{Binding TakenAt, Converter={StaticResource DateTimeFormatConverter}}"
-                                                                  TextAlignment="Right" />
-                                                    </Grid>
-                                                </Button>
+                                                                  Classes="title-medium emphasized"
+                                                                  Foreground="White"
+                                                                  Text="{Binding Quantity}" />
+                                                    </Border>
 
-                                                <!--  Delete Log Entry  -->
-                                                <Button
-                                                          Grid.Column="1"
-                                                          VerticalAlignment="Center"
-                                                          Classes="m3-icon"
-                                                          Command="{Binding $parent[ContentPage].((vm:DashboardViewModel)DataContext).DeleteIntakeCommand}"
-                                                          CommandParameter="{Binding}"
-                                                          ToolTip.Tip="Delete log entry">
-                                                    <materialIcons:MaterialIcon
-                                                              Width="20"
-                                                              Height="20"
-                                                              Foreground="{DynamicResource M3ErrorBrush}"
-                                                              Kind="DeleteOutline" />
-                                                </Button>
-                                            </Grid>
+                                                    <!--  Medication Name & Dosage  -->
+                                                    <StackPanel
+                                                              Grid.Column="1"
+                                                              VerticalAlignment="Center"
+                                                              Orientation="Vertical"
+                                                              Spacing="2">
+                                                        <TextBlock
+                                                                  Classes="title-small emphasized"
+                                                                  Text="{Binding MedicationName}" />
+
+                                                        <TextBlock
+                                                                  Classes="body-small muted"
+                                                                  IsVisible="{Binding MedicationDosage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                                  Text="{Binding MedicationDosage}" />
+                                                    </StackPanel>
+
+                                                    <!--  Timestamp  -->
+                                                    <TextBlock
+                                                              Grid.Column="2"
+                                                              Margin="8,0,0,0"
+                                                              VerticalAlignment="Center"
+                                                              Classes="label-medium muted"
+                                                              Text="{Binding TakenAt, Converter={StaticResource DateTimeFormatConverter}}"
+                                                              TextAlignment="Right" />
+                                                </Grid>
+                                            </Button>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -338,11 +320,53 @@
                     <StackPanel Spacing="4">
                         <TextBlock
                                   Classes="headline-small emphasized"
-                                  Text="Edit Logged Time" />
+                                  Text="Edit Log Entry" />
                         <TextBlock
                                   Classes="body-medium muted"
                                   Text="{Binding EditingIntakeTitle}" />
                     </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock
+                                  Grid.Column="0"
+                                  VerticalAlignment="Center"
+                                  Classes="label-large emphasized"
+                                  Text="Quantity" />
+                        <StackPanel
+                                  Grid.Column="1"
+                                  VerticalAlignment="Center"
+                                  Orientation="Horizontal"
+                                  Spacing="4">
+                            <Button
+                                      Width="40"
+                                      Height="40"
+                                      Classes="m3-icon"
+                                      Command="{Binding DecrementEditingIntakeQuantityCommand}"
+                                      ToolTip.Tip="Decrease quantity">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          Kind="Minus" />
+                            </Button>
+                            <TextBlock
+                                      Width="32"
+                                      VerticalAlignment="Center"
+                                      Classes="title-medium emphasized"
+                                      Text="{Binding EditingIntakeQuantity}"
+                                      TextAlignment="Center" />
+                            <Button
+                                      Width="40"
+                                      Height="40"
+                                      Classes="m3-icon"
+                                      Command="{Binding IncrementEditingIntakeQuantityCommand}"
+                                      ToolTip.Tip="Increase quantity">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          Kind="Plus" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
 
                     <StackPanel Spacing="6">
                         <TextBlock Classes="label-large emphasized" Text="Time" />
@@ -354,16 +378,36 @@
                         <DatePicker HorizontalAlignment="Stretch" SelectedDate="{Binding EditingIntakeDate}" />
                     </StackPanel>
 
-                    <StackPanel
+                    <Grid
                               Margin="0,8,0,0"
-                              HorizontalAlignment="Right"
-                              Orientation="Horizontal"
-                              Spacing="8">
+                              ColumnDefinitions="*,Auto,Auto">
                         <Button
+                                  Grid.Column="0"
+                                  HorizontalAlignment="Left"
+                                  Classes="m3-text"
+                                  Command="{Binding DeleteEditingIntakeCommand}"
+                                  ToolTip.Tip="Delete log entry">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource M3ErrorBrush}"
+                                          Kind="DeleteOutline" />
+                                <TextBlock
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource M3ErrorBrush}"
+                                          Text="Delete" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                                  Grid.Column="1"
+                                  Margin="0,0,8,0"
                                   Classes="m3-text"
                                   Command="{Binding CancelEditIntakeTimeCommand}"
                                   Content="Cancel" />
                         <Button
+                                  Grid.Column="2"
                                   Classes="m3-filled"
                                   Command="{Binding SaveEditIntakeTimeCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -371,7 +415,7 @@
                                 <TextBlock VerticalAlignment="Center" Text="Save" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                    </Grid>
                 </StackPanel>
             </Border>
         </Grid>

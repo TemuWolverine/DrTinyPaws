@@ -20,6 +20,7 @@ public partial class DashboardViewModel : ViewModelBase
     [Reactive] public partial WeeklyChartViewModel ChartViewModel { get; set; }
     public ObservableCollection<DoseGroup> DoseGroups { get; } = [];
     [Reactive] public partial DateTimeOffset EditingIntakeDate { get; set; } = DateTimeOffset.Now;
+    [Reactive] public partial int EditingIntakeQuantity { get; set; } = 1;
     [Reactive] public partial TimeSpan EditingIntakeTime { get; set; } = DateTime.Now.TimeOfDay;
     [Reactive] public partial string EditingIntakeTitle { get; set; } = string.Empty;
     [Reactive] public partial bool IsEditingIntakeTime { get; set; }
@@ -77,10 +78,31 @@ public partial class DashboardViewModel : ViewModelBase
 
         IsQuickAddMenuOpen = false;
         _editingIntake = intake;
-        EditingIntakeTitle = $"{intake.Quantity}× {intake.MedicationName}";
+        EditingIntakeTitle = string.IsNullOrWhiteSpace(intake.MedicationDosage)
+            ? intake.MedicationName
+            : $"{intake.MedicationName} · {intake.MedicationDosage}";
+        EditingIntakeQuantity = Math.Max(1, intake.Quantity);
         EditingIntakeDate = new DateTimeOffset(DateTime.SpecifyKind(intake.TakenAt.Date, DateTimeKind.Local));
         EditingIntakeTime = intake.TakenAt.TimeOfDay;
         IsEditingIntakeTime = true;
+    }
+
+    [ReactiveCommand]
+    public void IncrementEditingIntakeQuantity()
+    {
+        if (EditingIntakeQuantity < 50)
+        {
+            EditingIntakeQuantity++;
+        }
+    }
+
+    [ReactiveCommand]
+    public void DecrementEditingIntakeQuantity()
+    {
+        if (EditingIntakeQuantity > 1)
+        {
+            EditingIntakeQuantity--;
+        }
     }
 
     [ReactiveCommand]
@@ -103,8 +125,22 @@ public partial class DashboardViewModel : ViewModelBase
             return;
 
         var updatedTakenAt = EditingIntakeDate.Date.Add(EditingIntakeTime);
-        await _dataStore.UpdateIntakeTakenAtAsync(intake.Id, updatedTakenAt);
+        await _dataStore.UpdateIntakeAsync(intake.Id, Math.Max(1, EditingIntakeQuantity), updatedTakenAt);
         await RefreshDataAsync();
+    }
+
+    [ReactiveCommand]
+    public async Task DeleteEditingIntakeAsync()
+    {
+        var intake = _editingIntake;
+        _editingIntake = null;
+        IsEditingIntakeTime = false;
+        EditingIntakeTitle = string.Empty;
+
+        if (intake != null)
+        {
+            await DeleteIntakeAsync(intake);
+        }
     }
 
     [ReactiveCommand]
