@@ -1,0 +1,245 @@
+<Styles
+          xmlns="https://github.com/avaloniaui"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:controls="using:DrTinyPaws.Controls"
+          xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
+
+    <Styles.Resources>
+        <!--  =============================================================  -->
+        <!--  FloatingActionMenuItem M3 Expressive ControlTheme              -->
+        <!--  =============================================================  -->
+        <ControlTheme x:Key="{x:Type controls:FloatingActionMenuItem}" TargetType="controls:FloatingActionMenuItem">
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="Padding" Value="16,10,20,10" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Background" Value="{DynamicResource M3PrimaryContainerBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryContainerBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="ClipToBounds" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition
+                        Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                        Property="RenderTransform"
+                        Duration="0:0:0.25" />
+                </Transitions>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                              Background="{TemplateBinding Background}"
+                              BoxShadow="{StaticResource M3Elevation2}"
+                              ClipToBounds="False"
+                              CornerRadius="{TemplateBinding CornerRadius}">
+                        <Panel>
+                            <!--  M3 State Layer Overlay (8% hover, 10% pressed)  -->
+                            <Border
+                                      x:Name="PART_HoverOverlay"
+                                      Background="{DynamicResource M3OnPrimaryContainerBrush}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      IsHitTestVisible="False"
+                                      Opacity="0">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition
+                                                  Easing="{StaticResource EffectsFastEasing}"
+                                                  Property="Opacity"
+                                                  Duration="0:0:0.15" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+
+                            <Grid
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Center"
+                                      ColumnDefinitions="Auto,Auto">
+                                <!--  Leading Icon  -->
+                                <ContentPresenter
+                                          Grid.Column="0"
+                                          Margin="0,0,12,0"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Icon}"
+                                          ContentTemplate="{TemplateBinding IconTemplate}"
+                                          IsVisible="{TemplateBinding Icon,
+                                                                      Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+                                <!--  Main Content / Title  -->
+                                <ContentPresenter
+                                          Grid.Column="1"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          FontSize="14"
+                                          FontWeight="Bold"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          RecognizesAccessKey="True" />
+                            </Grid>
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^:pointerover /template/ Border#PART_HoverOverlay">
+                <Setter Property="Opacity" Value="0.08" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="RenderTransform" Value="scale(0.96)" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#PART_HoverOverlay">
+                <Setter Property="Opacity" Value="0.10" />
+            </Style>
+        </ControlTheme>
+
+        <!--  =============================================================  -->
+        <!--  FloatingActionMenu M3 Expressive ControlTheme                  -->
+        <!--  =============================================================  -->
+        <ControlTheme x:Key="{x:Type controls:FloatingActionMenu}" TargetType="controls:FloatingActionMenu">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="ClipToBounds" Value="False" />
+            <Setter Property="Background" Value="{DynamicResource M3PrimaryContainerBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryContainerBrush}" />
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel HorizontalAlignment="Right" Spacing="8" />
+                </ItemsPanelTemplate>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ClipToBounds="False">
+                        <!--  PART_BackdropScrim (Effects spring: damping 1.0, no overshoot)  -->
+                        <Border
+                                  x:Name="PART_BackdropScrim"
+                                  Background="{DynamicResource M3ScrimBrush}"
+                                  IsVisible="False"
+                                  Opacity="0">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition
+                                              Easing="{StaticResource EffectsDefaultEasing}"
+                                              Property="Opacity"
+                                              Duration="0:0:0.25" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+
+                        <!--  Bottom-Right Anchored Container (16dp margin)  -->
+                        <StackPanel
+                                  Margin="0,0,16,16"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Bottom"
+                                  ClipToBounds="False"
+                                  Spacing="12">
+
+                            <!--  PART_ItemsContainer (Scrollable on short screens, spatial spring)  -->
+                            <ScrollViewer
+                                      MaxHeight="360"
+                                      ClipToBounds="False"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto">
+                                <StackPanel
+                                          x:Name="PART_ItemsContainer"
+                                          HorizontalAlignment="Right"
+                                          ClipToBounds="False"
+                                          IsVisible="False"
+                                          Opacity="0"
+                                          RenderTransform="scale(0.82, 0.82) translate(8px, 16px)"
+                                          RenderTransformOrigin="100%,100%"
+                                          Spacing="8">
+                                    <StackPanel.Transitions>
+                                        <Transitions>
+                                            <DoubleTransition
+                                                      Easing="{StaticResource EffectsFastEasing}"
+                                                      Property="Opacity"
+                                                      Duration="0:0:0.18" />
+                                            <TransformOperationsTransition
+                                                      Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                                                      Property="RenderTransform"
+                                                      Duration="0:0:0.35" />
+                                        </Transitions>
+                                    </StackPanel.Transitions>
+
+                                    <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+
+                                    <!--  Optional Footer Action (e.g. "Other")  -->
+                                    <ContentPresenter
+                                              HorizontalAlignment="Right"
+                                              Content="{TemplateBinding Footer}"
+                                              ContentTemplate="{TemplateBinding FooterTemplate}"
+                                              IsVisible="{TemplateBinding Footer,
+                                                                          Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!--  Main Toggle FAB / Close Button (16dp M3 square -> 28dp pill on open)  -->
+                            <Border
+                                      x:Name="PART_FabBorder"
+                                      HorizontalAlignment="Right"
+                                      BoxShadow="{StaticResource M3Elevation3}"
+                                      ClipToBounds="False"
+                                      CornerRadius="16">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <CornerRadiusTransition
+                                                  Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                                                  Property="CornerRadius"
+                                                  Duration="0:0:0.35" />
+                                    </Transitions>
+                                </Border.Transitions>
+                                <Button
+                                          x:Name="PART_FabButton"
+                                          Width="56"
+                                          Height="56"
+                                          Padding="0"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          Background="{TemplateBinding Background}"
+                                          CornerRadius="16"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          ToolTip.Tip="Quick Add">
+                                    <Button.Transitions>
+                                        <Transitions>
+                                            <CornerRadiusTransition
+                                                      Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                                                      Property="CornerRadius"
+                                                      Duration="0:0:0.35" />
+                                            <BrushTransition
+                                                      Easing="{StaticResource EffectsFastEasing}"
+                                                      Property="Background"
+                                                      Duration="0:0:0.18" />
+                                        </Transitions>
+                                    </Button.Transitions>
+                                    <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <materialIcons:MaterialIcon
+                                                  x:Name="PART_FabIcon"
+                                                  Width="24"
+                                                  Height="24"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  Kind="{TemplateBinding IconKind}"
+                                                  RenderTransform="rotate(0deg)"
+                                                  RenderTransformOrigin="50%,50%">
+                                            <materialIcons:MaterialIcon.Transitions>
+                                                <Transitions>
+                                                    <TransformOperationsTransition
+                                                              Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                                                              Property="RenderTransform"
+                                                              Duration="0:0:0.35" />
+                                                </Transitions>
+                                            </materialIcons:MaterialIcon.Transitions>
+                                        </materialIcons:MaterialIcon>
+                                    </Panel>
+                                </Button>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Styles.Resources>
+
+</Styles>

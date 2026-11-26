@@ -1,0 +1,205 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:motion="using:DrTinyPaws.Motion">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <!--  Material 3 Dark Tonal Scheme (Seed: Blue #2196F3, Secondary: Amber #FFC107)  -->
+        <ResourceDictionary x:Key="Dark">
+            <!--  Primary (Blue)  -->
+            <Color x:Key="M3PrimaryColor">#9ECAFF</Color>
+            <Color x:Key="M3OnPrimaryColor">#003258</Color>
+            <Color x:Key="M3PrimaryContainerColor">#00497D</Color>
+            <Color x:Key="M3OnPrimaryContainerColor">#D1E4FF</Color>
+
+            <!--  Secondary (Amber)  -->
+            <Color x:Key="M3SecondaryColor">#F8BD2A</Color>
+            <Color x:Key="M3OnSecondaryColor">#3F2E00</Color>
+            <Color x:Key="M3SecondaryContainerColor">#5B4300</Color>
+            <Color x:Key="M3OnSecondaryContainerColor">#FFDF9A</Color>
+
+            <!--  Tertiary (Harmonized Violet)  -->
+            <Color x:Key="M3TertiaryColor">#D4BEE6</Color>
+            <Color x:Key="M3OnTertiaryColor">#392949</Color>
+            <Color x:Key="M3TertiaryContainerColor">#504061</Color>
+            <Color x:Key="M3OnTertiaryContainerColor">#F0DBFF</Color>
+
+            <!--  Error  -->
+            <Color x:Key="M3ErrorColor">#FFB4AB</Color>
+            <Color x:Key="M3OnErrorColor">#690005</Color>
+            <Color x:Key="M3ErrorContainerColor">#93000A</Color>
+            <Color x:Key="M3OnErrorContainerColor">#FFDAD6</Color>
+
+            <!--  Surfaces (Tone-based hierarchy)  -->
+            <Color x:Key="M3SurfaceColor">#101418</Color>
+            <Color x:Key="M3SurfaceContainerLowestColor">#0B0E12</Color>
+            <Color x:Key="M3SurfaceContainerLowColor">#181C20</Color>
+            <Color x:Key="M3SurfaceContainerColor">#1C2024</Color>
+            <Color x:Key="M3SurfaceContainerHighColor">#272A2F</Color>
+            <Color x:Key="M3SurfaceContainerHighestColor">#31353A</Color>
+            <Color x:Key="M3OnSurfaceColor">#E0E2E8</Color>
+            <Color x:Key="M3OnSurfaceVariantColor">#C3C7CF</Color>
+
+            <!--  Outlines & Scrim  -->
+            <Color x:Key="M3OutlineColor">#8D9199</Color>
+            <Color x:Key="M3OutlineVariantColor">#43474E</Color>
+            <Color x:Key="M3ScrimColor">#80000000</Color>
+
+            <!--  Brushes  -->
+            <SolidColorBrush x:Key="M3PrimaryBrush" Color="{StaticResource M3PrimaryColor}" />
+            <SolidColorBrush x:Key="M3OnPrimaryBrush" Color="{StaticResource M3OnPrimaryColor}" />
+            <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="{StaticResource M3PrimaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="{StaticResource M3OnPrimaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3SecondaryBrush" Color="{StaticResource M3SecondaryColor}" />
+            <SolidColorBrush x:Key="M3OnSecondaryBrush" Color="{StaticResource M3OnSecondaryColor}" />
+            <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="{StaticResource M3SecondaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="{StaticResource M3OnSecondaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3TertiaryBrush" Color="{StaticResource M3TertiaryColor}" />
+            <SolidColorBrush x:Key="M3OnTertiaryBrush" Color="{StaticResource M3OnTertiaryColor}" />
+            <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="{StaticResource M3TertiaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="{StaticResource M3OnTertiaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3ErrorBrush" Color="{StaticResource M3ErrorColor}" />
+            <SolidColorBrush x:Key="M3OnErrorBrush" Color="{StaticResource M3OnErrorColor}" />
+            <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="{StaticResource M3ErrorContainerColor}" />
+            <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="{StaticResource M3OnErrorContainerColor}" />
+
+            <SolidColorBrush x:Key="M3SurfaceBrush" Color="{StaticResource M3SurfaceColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="{StaticResource M3SurfaceContainerLowestColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="{StaticResource M3SurfaceContainerLowColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="{StaticResource M3SurfaceContainerColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="{StaticResource M3SurfaceContainerHighColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="{StaticResource M3SurfaceContainerHighestColor}" />
+            <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="{StaticResource M3OnSurfaceColor}" />
+            <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="{StaticResource M3OnSurfaceVariantColor}" />
+
+            <SolidColorBrush x:Key="M3OutlineBrush" Color="{StaticResource M3OutlineColor}" />
+            <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="{StaticResource M3OutlineVariantColor}" />
+            <SolidColorBrush x:Key="M3ScrimBrush" Color="{StaticResource M3ScrimColor}" />
+        </ResourceDictionary>
+
+        <!--  Material 3 Light Tonal Scheme (Seed: Blue #2196F3, Secondary: Amber #FFC107)  -->
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="M3PrimaryColor">#0061A4</Color>
+            <Color x:Key="M3OnPrimaryColor">#FFFFFF</Color>
+            <Color x:Key="M3PrimaryContainerColor">#D1E4FF</Color>
+            <Color x:Key="M3OnPrimaryContainerColor">#001D36</Color>
+
+            <Color x:Key="M3SecondaryColor">#785900</Color>
+            <Color x:Key="M3OnSecondaryColor">#FFFFFF</Color>
+            <Color x:Key="M3SecondaryContainerColor">#FFDF9A</Color>
+            <Color x:Key="M3OnSecondaryContainerColor">#261A00</Color>
+
+            <Color x:Key="M3TertiaryColor">#695779</Color>
+            <Color x:Key="M3OnTertiaryColor">#FFFFFF</Color>
+            <Color x:Key="M3TertiaryContainerColor">#F0DBFF</Color>
+            <Color x:Key="M3OnTertiaryContainerColor">#241432</Color>
+
+            <Color x:Key="M3ErrorColor">#BA1A1A</Color>
+            <Color x:Key="M3OnErrorColor">#FFFFFF</Color>
+            <Color x:Key="M3ErrorContainerColor">#FFDAD6</Color>
+            <Color x:Key="M3OnErrorContainerColor">#410002</Color>
+
+            <Color x:Key="M3SurfaceColor">#F8F9FF</Color>
+            <Color x:Key="M3SurfaceContainerLowestColor">#FFFFFF</Color>
+            <Color x:Key="M3SurfaceContainerLowColor">#F2F3FA</Color>
+            <Color x:Key="M3SurfaceContainerColor">#ECEEF4</Color>
+            <Color x:Key="M3SurfaceContainerHighColor">#E6E8EE</Color>
+            <Color x:Key="M3SurfaceContainerHighestColor">#E0E2E8</Color>
+            <Color x:Key="M3OnSurfaceColor">#191C20</Color>
+            <Color x:Key="M3OnSurfaceVariantColor">#43474E</Color>
+
+            <Color x:Key="M3OutlineColor">#73777F</Color>
+            <Color x:Key="M3OutlineVariantColor">#C3C7CF</Color>
+            <Color x:Key="M3ScrimColor">#66000000</Color>
+
+            <SolidColorBrush x:Key="M3PrimaryBrush" Color="{StaticResource M3PrimaryColor}" />
+            <SolidColorBrush x:Key="M3OnPrimaryBrush" Color="{StaticResource M3OnPrimaryColor}" />
+            <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="{StaticResource M3PrimaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="{StaticResource M3OnPrimaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3SecondaryBrush" Color="{StaticResource M3SecondaryColor}" />
+            <SolidColorBrush x:Key="M3OnSecondaryBrush" Color="{StaticResource M3OnSecondaryColor}" />
+            <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="{StaticResource M3SecondaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="{StaticResource M3OnSecondaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3TertiaryBrush" Color="{StaticResource M3TertiaryColor}" />
+            <SolidColorBrush x:Key="M3OnTertiaryBrush" Color="{StaticResource M3OnTertiaryColor}" />
+            <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="{StaticResource M3TertiaryContainerColor}" />
+            <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="{StaticResource M3OnTertiaryContainerColor}" />
+
+            <SolidColorBrush x:Key="M3ErrorBrush" Color="{StaticResource M3ErrorColor}" />
+            <SolidColorBrush x:Key="M3OnErrorBrush" Color="{StaticResource M3OnErrorColor}" />
+            <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="{StaticResource M3ErrorContainerColor}" />
+            <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="{StaticResource M3OnErrorContainerColor}" />
+
+            <SolidColorBrush x:Key="M3SurfaceBrush" Color="{StaticResource M3SurfaceColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="{StaticResource M3SurfaceContainerLowestColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="{StaticResource M3SurfaceContainerLowColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="{StaticResource M3SurfaceContainerColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="{StaticResource M3SurfaceContainerHighColor}" />
+            <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="{StaticResource M3SurfaceContainerHighestColor}" />
+            <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="{StaticResource M3OnSurfaceColor}" />
+            <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="{StaticResource M3OnSurfaceVariantColor}" />
+
+            <SolidColorBrush x:Key="M3OutlineBrush" Color="{StaticResource M3OutlineColor}" />
+            <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="{StaticResource M3OutlineVariantColor}" />
+            <SolidColorBrush x:Key="M3ScrimBrush" Color="{StaticResource M3ScrimColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!--  M3 Expressive 10-Step Corner Radius Scale  -->
+    <CornerRadius x:Key="M3CornerNone">0</CornerRadius>
+    <CornerRadius x:Key="M3CornerExtraSmall">4</CornerRadius>
+    <CornerRadius x:Key="M3CornerSmall">8</CornerRadius>
+    <CornerRadius x:Key="M3CornerMedium">12</CornerRadius>
+    <CornerRadius x:Key="M3CornerLarge">16</CornerRadius>
+    <CornerRadius x:Key="M3CornerLargeIncreased">20</CornerRadius>
+    <CornerRadius x:Key="M3CornerExtraLarge">28</CornerRadius>
+    <CornerRadius x:Key="M3CornerExtraLargeIncreased">32</CornerRadius>
+    <CornerRadius x:Key="M3CornerExtraExtraLarge">48</CornerRadius>
+    <CornerRadius x:Key="M3CornerFull">9999</CornerRadius>
+
+    <!--  M3 Elevation Shadows  -->
+    <BoxShadows x:Key="M3Elevation0">0 0 0 0 #00000000</BoxShadows>
+    <BoxShadows x:Key="M3Elevation1">0 1 3 1 #26000000</BoxShadows>
+    <BoxShadows x:Key="M3Elevation2">0 2 6 2 #26000000</BoxShadows>
+    <BoxShadows x:Key="M3Elevation3">0 4 8 3 #26000000</BoxShadows>
+    <BoxShadows x:Key="M3Elevation4">0 6 10 4 #2E000000</BoxShadows>
+
+    <!--  M3 Expressive Motion Spring Easings  -->
+    <motion:M3SpringEasing
+        x:Key="ExpressiveDefaultSpatialEasing"
+        Damping="0.8"
+        ResponseSeconds="0.45"
+        Stiffness="380" />
+    <motion:M3SpringEasing
+        x:Key="ExpressiveFastSpatialEasing"
+        Damping="0.6"
+        ResponseSeconds="0.35"
+        Stiffness="800" />
+    <motion:M3SpringEasing
+        x:Key="ExpressiveSlowSpatialEasing"
+        Damping="0.8"
+        ResponseSeconds="0.60"
+        Stiffness="200" />
+
+    <motion:M3SpringEasing
+        x:Key="EffectsDefaultEasing"
+        Damping="1.0"
+        ResponseSeconds="0.25"
+        Stiffness="1600" />
+    <motion:M3SpringEasing
+        x:Key="EffectsFastEasing"
+        Damping="1.0"
+        ResponseSeconds="0.15"
+        Stiffness="3800" />
+    <motion:M3SpringEasing
+        x:Key="EffectsSlowEasing"
+        Damping="1.0"
+        ResponseSeconds="0.35"
+        Stiffness="800" />
+</ResourceDictionary>
+

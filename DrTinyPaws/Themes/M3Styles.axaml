@@ -1,0 +1,414 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
+
+    <!--  =================================================================  -->
+    <!--  Page & Surface Defaults                                            -->
+    <!--  =================================================================  -->
+    <Style Selector="TopLevel">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+    <Style Selector="ContentPage">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+        <Setter Property="NavigationPage.HasNavigationBar" Value="False" />
+    </Style>
+    <Style Selector="NavigationPage">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+
+    <!--  =================================================================  -->
+    <!--  M3 Typography Scale — Baseline (15 styles)                         -->
+    <!--  =================================================================  -->
+    <Style Selector="TextBlock.display-large">
+        <Setter Property="FontSize" Value="57" />
+        <Setter Property="LineHeight" Value="64" />
+        <Setter Property="LetterSpacing" Value="-0.2" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.display-medium">
+        <Setter Property="FontSize" Value="45" />
+        <Setter Property="LineHeight" Value="52" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.display-small">
+        <Setter Property="FontSize" Value="36" />
+        <Setter Property="LineHeight" Value="44" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.headline-large">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="LineHeight" Value="40" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.headline-medium">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="LineHeight" Value="36" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.headline-small">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="LineHeight" Value="32" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.title-large">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="LineHeight" Value="28" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.title-medium">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="24" />
+        <Setter Property="LetterSpacing" Value="0.2" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.title-small">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LetterSpacing" Value="0.1" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.body-large">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="24" />
+        <Setter Property="LetterSpacing" Value="0.5" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.body-medium">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LetterSpacing" Value="0.2" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.body-small">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="LetterSpacing" Value="0.4" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.label-large">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LetterSpacing" Value="0.1" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.label-medium">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="LetterSpacing" Value="0.5" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.label-small">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="LetterSpacing" Value="0.5" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+
+    <!--  =================================================================  -->
+    <!--  M3 Expressive Typography — Emphasized (15 styles)                  -->
+    <!--  =================================================================  -->
+    <Style Selector="TextBlock.display-large.emphasized, TextBlock.display-medium.emphasized, TextBlock.display-small.emphasized, TextBlock.headline-large.emphasized, TextBlock.headline-medium.emphasized, TextBlock.headline-small.emphasized, TextBlock.title-large.emphasized">
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.title-medium.emphasized">
+        <Setter Property="LetterSpacing" Value="0.15" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.title-small.emphasized">
+        <Setter Property="LetterSpacing" Value="0.1" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.body-large.emphasized">
+        <Setter Property="LetterSpacing" Value="0.15" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.body-medium.emphasized">
+        <Setter Property="LetterSpacing" Value="0.25" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.body-small.emphasized">
+        <Setter Property="LetterSpacing" Value="0.4" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.label-large.emphasized, TextBlock.label-medium.emphasized, TextBlock.label-small.emphasized">
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariantBrush}" />
+    </Style>
+
+    <!--  =================================================================  -->
+    <!--  M3 Expressive Cards (12dp radius, tonal surface hierarchy)         -->
+    <!--  =================================================================  -->
+    <Style Selector="Border.m3-card-filled">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHighestBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerMedium}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style Selector="Border.m3-card-low">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLowBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerMedium}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style Selector="Border.m3-card-elevated">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLowBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerMedium}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BoxShadow" Value="{StaticResource M3Elevation1}" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style Selector="Border.m3-card-outlined">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariantBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerMedium}" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!--  =================================================================  -->
+    <!--  M3 Expressive Buttons (Pill shapes, hierarchy, 40-48dp targets)    -->
+    <!--  =================================================================  -->
+    <Style Selector="Button.m3-filled">
+        <Setter Property="Background" Value="{DynamicResource M3PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Padding" Value="24,10" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition
+                    Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                    Property="RenderTransform"
+                    Duration="0:0:0.25" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.m3-filled:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-filled:pressed">
+        <Setter Property="Background" Value="{DynamicResource M3PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryBrush}" />
+        <Setter Property="RenderTransform" Value="scale(0.96)" />
+    </Style>
+    <Style Selector="Button.m3-filled TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-filled PathIcon, Button.m3-filled materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="Button.m3-tonal">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Padding" Value="20,10" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition
+                    Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                    Property="RenderTransform"
+                    Duration="0:0:0.25" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.m3-tonal:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+    </Style>
+    <Style Selector="Button.m3-tonal:pressed">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+        <Setter Property="RenderTransform" Value="scale(0.96)" />
+    </Style>
+    <Style Selector="Button.m3-tonal TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+    </Style>
+    <Style Selector="Button.m3-tonal PathIcon, Button.m3-tonal materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+    </Style>
+
+    <Style Selector="Button.m3-outlined">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Padding" Value="20,10" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.m3-outlined:pointerover, Button.m3-outlined:pressed">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-outlined TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-outlined PathIcon, Button.m3-outlined materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+
+    <Style Selector="Button.m3-text">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.m3-text:pointerover, Button.m3-text:pressed">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-text TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.m3-text PathIcon, Button.m3-text materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3PrimaryBrush}" />
+    </Style>
+
+    <Style Selector="Button.m3-icon">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariantBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.m3-icon TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariantBrush}" />
+    </Style>
+    <Style Selector="Button.m3-icon PathIcon, Button.m3-icon materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariantBrush}" />
+    </Style>
+
+    <!--  M3 Assist / Suggestion Chip (8dp corner, 32dp visual height inside 48dp touch area)  -->
+    <Style Selector="Button.m3-chip">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLowBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariantBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerSmall}" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition
+                    Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                    Property="RenderTransform"
+                    Duration="0:0:0.22" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.m3-chip:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.96)" />
+    </Style>
+    <Style Selector="Button.m3-chip TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+    <Style Selector="Button.m3-chip PathIcon, Button.m3-chip materialIcons|MaterialIcon">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+
+    <Style Selector="Button.m3-intake-row">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerSmall}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.m3-intake-row:pointerover, Button.m3-intake-row:pressed">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}" />
+    </Style>
+
+    <!--  =================================================================  -->
+    <!--  M3 Expressive Navigation Bar & Rail Items                          -->
+    <!--  =================================================================  -->
+    <Style Selector="Button.m3-nav-item">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariantBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="4,6" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Border.m3-nav-indicator">
+        <Setter Property="CornerRadius" Value="{StaticResource M3CornerFull}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition
+                    Easing="{StaticResource ExpressiveFastSpatialEasing}"
+                    Property="RenderTransform"
+                    Duration="0:0:0.28" />
+                <BrushTransition
+                    Easing="{StaticResource EffectsFastEasing}"
+                    Property="Background"
+                    Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.m3-nav-indicator.active">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}" />
+    </Style>
+    <Style Selector="Border.m3-nav-indicator.active TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}" />
+    </Style>
+</Styles>
+
