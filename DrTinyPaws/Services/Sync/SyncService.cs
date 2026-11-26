@@ -68,6 +68,12 @@ public class SyncService : ISyncService, IDisposable
         await GoogleDrive.LoadConfigurationAsync(ct);
         await LocalFolder.LoadConfigurationAsync(ct);
 
+        if (!Nextcloud.IsConfigured && await Nextcloud.TryCompletePendingLoginFlowAsync(ct))
+        {
+            ActiveProviderKind = SyncProviderKind.Nextcloud;
+            await _secureStorage.SetAsync(ActiveProviderKey, SyncProviderKind.Nextcloud.ToString());
+        }
+
         DateTime? lastSynced = null;
         var lastSyncedStr = await _secureStorage.GetAsync(LastSyncedKey);
         if (DateTime.TryParse(lastSyncedStr, null, System.Globalization.DateTimeStyles.RoundtripKind, out var dt))
@@ -84,6 +90,19 @@ public class SyncService : ISyncService, IDisposable
         else
         {
             UpdateStatus(new SyncStatus(SyncState.Idle, "Sync is not configured.", lastSynced));
+        }
+    }
+
+    public async Task OnAppResumedAsync(CancellationToken ct = default)
+    {
+        Nextcloud.NotifyAppResumed();
+
+        if (!Nextcloud.IsPollingLoginFlow && !Nextcloud.IsConfigured)
+        {
+            if (await Nextcloud.TryCompletePendingLoginFlowAsync(ct))
+            {
+                await SetActiveProviderAsync(SyncProviderKind.Nextcloud, ct);
+            }
         }
     }
 

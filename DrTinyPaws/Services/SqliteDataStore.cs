@@ -76,15 +76,16 @@ public class SqliteDataStore : IDataStore, IDisposable
         NotifyDataChanged();
     }
 
-    public async Task UpdateIntakeTakenAtAsync(string id, DateTime takenAt)
+    public async Task UpdateIntakeAsync(string id, int quantity, DateTime takenAt)
     {
         await _lock.WaitAsync();
         try
         {
             using var conn = CreateConnection();
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = "UPDATE MedicationIntakes SET TakenAt = @TakenAt, UpdatedAtUtc = @UpdatedAtUtc WHERE Id = @Id";
+            cmd.CommandText = "UPDATE MedicationIntakes SET Quantity = @Quantity, TakenAt = @TakenAt, UpdatedAtUtc = @UpdatedAtUtc WHERE Id = @Id";
             cmd.Parameters.AddWithValue("@Id", id);
+            cmd.Parameters.AddWithValue("@Quantity", Math.Max(1, quantity));
             cmd.Parameters.AddWithValue("@TakenAt", takenAt.ToString("O"));
             cmd.Parameters.AddWithValue("@UpdatedAtUtc", DateTime.UtcNow.ToString("O"));
             await cmd.ExecuteNonQueryAsync();

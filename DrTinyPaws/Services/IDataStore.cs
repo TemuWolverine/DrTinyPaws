@@ -18,7 +18,7 @@ public interface IDataStore
 
     Task RestoreIntakeAsync(string id);
 
-    Task UpdateIntakeTakenAtAsync(string id, DateTime takenAt);
+    Task UpdateIntakeAsync(string id, int quantity, DateTime takenAt);
 
     Task DeleteMedicationAsync(string id);
 

@@ -16,6 +16,7 @@ public interface ISyncService
     LocalFolderSyncProvider LocalFolder { get; }
 
     Task InitializeAsync(CancellationToken ct = default);
+    Task OnAppResumedAsync(CancellationToken ct = default);
     Task SetActiveProviderAsync(SyncProviderKind kind, CancellationToken ct = default);
     Task DisconnectActiveProviderAsync(CancellationToken ct = default);
     Task<SyncStatus> SyncNowAsync(CancellationToken ct = default);
