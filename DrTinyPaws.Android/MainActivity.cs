@@ -22,9 +22,6 @@ public class MainActivity : AvaloniaMainActivity
 {
     protected override void OnCreate(global::Android.OS.Bundle? savedInstanceState)
     {
-        DrTinyPaws.Services.ServiceLocator.NotificationService = new AndroidNotificationService(this);
-        DrTinyPaws.Services.ServiceLocator.SecureStorage = new AndroidSecureStorage(this);
-        DrTinyPaws.Services.ServiceLocator.OAuthLauncher = new AndroidOAuthLauncher(this);
         base.OnCreate(savedInstanceState);
         AndroidOAuthLauncher.CompleteAuthCallback(Intent?.DataString);
     }
@@ -33,5 +30,11 @@ public class MainActivity : AvaloniaMainActivity
     {
         base.OnNewIntent(intent);
         AndroidOAuthLauncher.CompleteAuthCallback(intent?.DataString);
+    }
+
+    protected override void OnResume()
+    {
+        base.OnResume();
+        _ = DrTinyPaws.Services.ServiceLocator.SyncService.OnAppResumedAsync();
     }
 }

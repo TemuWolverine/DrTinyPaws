@@ -16,7 +16,10 @@ public partial class App : Application
         RegisterViews();
         AvaloniaXamlLoader.Load(this);
 #if DEBUG
-        this.AttachDeveloperTools();
+        if (!OperatingSystem.IsAndroid() && !OperatingSystem.IsIOS())
+        {
+            this.AttachDeveloperTools();
+        }
 #endif
     }
 
@@ -60,7 +63,19 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            System.IO.File.WriteAllText("error.txt", ex.ToString());
+            Console.Error.WriteLine(ex);
+            try
+            {
+                var logDir = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "DrTinyPaws");
+                System.IO.Directory.CreateDirectory(logDir);
+                System.IO.File.WriteAllText(System.IO.Path.Combine(logDir, "error.txt"), ex.ToString());
+            }
+            catch
+            {
+                // Best-effort crash log
+            }
             throw;
         }
     }
