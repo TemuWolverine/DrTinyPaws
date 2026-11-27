@@ -60,6 +60,10 @@ public partial class App : Application
 
             base.OnFrameworkInitializationCompleted();
             _ = DrTinyPaws.Services.ServiceLocator.SyncService.InitializeAsync();
+            if (DrTinyPaws.Services.ServiceLocator.UpdateService.IsSupported)
+            {
+                _ = DrTinyPaws.Services.ServiceLocator.UpdateService.CheckForUpdatesAsync();
+            }
         }
         catch (Exception ex)
         {

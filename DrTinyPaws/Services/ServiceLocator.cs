@@ -1,4 +1,5 @@
 using DrTinyPaws.Services.Sync;
+using DrTinyPaws.Services.Updates;
 
 namespace DrTinyPaws.Services;
 
@@ -10,6 +11,7 @@ public static class ServiceLocator
     private static ISecureStorage? _secureStorage;
     private static IOAuthLauncher? _oauthLauncher;
     private static ISyncService? _syncService;
+    private static IUpdateService? _updateService;
 
     public static IDataStore DataStore
     {
@@ -45,5 +47,11 @@ public static class ServiceLocator
     {
         get => _syncService ??= new SyncService(DataStore, SecureStorage, OAuthLauncher);
         set => _syncService = value;
+    }
+
+    public static IUpdateService UpdateService
+    {
+        get => _updateService ??= new DefaultUpdateService();
+        set => _updateService = value;
     }
 }

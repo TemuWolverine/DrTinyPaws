@@ -17,6 +17,88 @@
     <Grid>
         <Grid Margin="16,12,16,12" RowDefinitions="Auto,Auto,Auto,*">
 
+            <!--  App Update Banner  -->
+            <Border
+                      Grid.Row="0"
+                      Margin="0,0,0,12"
+                      Padding="16,10"
+                      Background="{DynamicResource M3PrimaryContainerBrush}"
+                      CornerRadius="{StaticResource M3CornerMedium}"
+                      IsVisible="{Binding ShowUpdateBanner}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <materialIcons:MaterialIcon
+                              Grid.Column="0"
+                              Width="20"
+                              Height="20"
+                              Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Foreground="{DynamicResource M3OnPrimaryContainerBrush}"
+                              Kind="Update" />
+                    <StackPanel
+                              Grid.Column="1"
+                              VerticalAlignment="Center"
+                              Spacing="6">
+                        <TextBlock
+                                  Classes="body-medium emphasized"
+                                  Foreground="{DynamicResource M3OnPrimaryContainerBrush}"
+                                  Text="{Binding UpdateBannerMessage}"
+                                  TextWrapping="Wrap" />
+                        <ProgressBar
+                                  Height="4"
+                                  IsVisible="{Binding IsDownloadingUpdate}"
+                                  Maximum="100"
+                                  Minimum="0"
+                                  Value="{Binding UpdateDownloadProgress}" />
+                    </StackPanel>
+                    <StackPanel
+                              Grid.Column="2"
+                              Margin="12,0,4,0"
+                              VerticalAlignment="Center"
+                              Orientation="Horizontal"
+                              Spacing="8">
+                        <Button
+                                  Classes="m3-filled"
+                                  Command="{Binding DownloadUpdateCommand}"
+                                  IsVisible="{Binding CanDownloadUpdate}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="16"
+                                          Height="16"
+                                          VerticalAlignment="Center"
+                                          Kind="Download" />
+                                <TextBlock VerticalAlignment="Center" Text="Download" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                                  Classes="m3-filled"
+                                  Command="{Binding RestartToUpdateCommand}"
+                                  IsVisible="{Binding IsUpdateReadyToRestart}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="16"
+                                          Height="16"
+                                          VerticalAlignment="Center"
+                                          Kind="Restart" />
+                                <TextBlock VerticalAlignment="Center" Text="Restart &amp; Update" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Button
+                              Grid.Column="3"
+                              Width="36"
+                              Height="36"
+                              Classes="m3-icon"
+                              Command="{Binding DismissUpdateBannerCommand}"
+                              ToolTip.Tip="Dismiss">
+                        <materialIcons:MaterialIcon
+                                  Width="18"
+                                  Height="18"
+                                  Foreground="{DynamicResource M3OnPrimaryContainerBrush}"
+                                  Kind="Close" />
+                    </Button>
+                </Grid>
+            </Border>
+
             <!--  In-App Notification / Reminder Banner  -->
             <Border
                       Grid.Row="1"

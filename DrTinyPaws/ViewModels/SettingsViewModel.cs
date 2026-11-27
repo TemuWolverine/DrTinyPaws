@@ -1,5 +1,6 @@
 using DrTinyPaws.Services;
 using DrTinyPaws.Services.Sync;
+using DrTinyPaws.Services.Updates;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 using System;
@@ -15,6 +16,7 @@ public partial class SettingsViewModel : ViewModelBase
 {
     private readonly IDataStore _dataStore;
     private readonly ISyncService _syncService;
+    private readonly IUpdateService _updateService;
     private SyncProviderKind _selectedSyncProvider = SyncProviderKind.None;
 
     public event Action? Cancelled;
@@ -74,13 +76,26 @@ public partial class SettingsViewModel : ViewModelBase
     [Reactive] public partial string LastSyncedText { get; set; } = string.Empty;
     [Reactive] public partial bool IsSyncing { get; set; }
 
+    // App Updates properties
+    public bool ShowUpdateSection => !OperatingSystem.IsAndroid() && !OperatingSystem.IsIOS();
+    public bool IsUpdateSupported => _updateService.IsSupported;
+    public string CurrentAppVersion => $"v{_updateService.CurrentVersion}";
+    [Reactive] public partial string UpdateStatusMessage { get; set; } = string.Empty;
+    [Reactive] public partial bool IsUpdateBusy { get; set; }
+    [Reactive] public partial bool CanDownloadUpdate { get; set; }
+    [Reactive] public partial bool IsDownloadingUpdate { get; set; }
+    [Reactive] public partial bool IsUpdateReadyToRestart { get; set; }
+    [Reactive] public partial int UpdateDownloadProgress { get; set; }
+
     public SettingsViewModel(
         IDataStore dataStore,
         DrTinyPaws.Services.INavigationService? navigationService = null,
-        ISyncService? syncService = null) : base(navigationService)
+        ISyncService? syncService = null,
+        IUpdateService? updateService = null) : base(navigationService)
     {
         _dataStore = dataStore;
         _syncService = syncService ?? ServiceLocator.SyncService;
+        _updateService = updateService ?? ServiceLocator.UpdateService;
         CurrentDatabasePath = dataStore.DatabasePath;
         CustomPathInput = dataStore.DatabasePath;
 
@@ -91,8 +106,10 @@ public partial class SettingsViewModel : ViewModelBase
         GoogleDriveClientId = _syncService.GoogleDrive.ClientId;
         LocalSyncFolderInput = _syncService.LocalFolder.FolderPath;
         ApplySyncStatus(_syncService.CurrentStatus);
+        ApplyUpdateStatus(_updateService.CurrentStatus);
 
         _syncService.StatusChanged += (_, status) => ApplySyncStatus(status);
+        _updateService.StatusChanged += (_, status) => ApplyUpdateStatus(status);
     }
 
     [ReactiveCommand]
@@ -346,6 +363,40 @@ public partial class SettingsViewModel : ViewModelBase
     {
         await _syncService.DisconnectActiveProviderAsync();
         SelectedSyncProvider = SyncProviderKind.None;
+    }
+
+    [ReactiveCommand]
+    public async Task CheckForUpdatesAsync()
+    {
+        await _updateService.CheckForUpdatesAsync();
+    }
+
+    [ReactiveCommand]
+    public async Task DownloadUpdateAsync()
+    {
+        await _updateService.DownloadUpdatesAsync();
+    }
+
+    [ReactiveCommand]
+    public void RestartToUpdate()
+    {
+        _updateService.ApplyUpdatesAndRestart();
+    }
+
+    private void ApplyUpdateStatus(UpdateStatus status)
+    {
+        if (Avalonia.Application.Current != null && !Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyUpdateStatus(status));
+            return;
+        }
+
+        UpdateStatusMessage = status.Message;
+        IsUpdateBusy = status.State is UpdateState.Checking or UpdateState.Downloading;
+        CanDownloadUpdate = status.State == UpdateState.UpdateAvailable;
+        IsDownloadingUpdate = status.State == UpdateState.Downloading;
+        IsUpdateReadyToRestart = status.State == UpdateState.ReadyToRestart;
+        UpdateDownloadProgress = status.DownloadProgress ?? 0;
     }
 
     private void ApplySyncStatus(SyncStatus status)

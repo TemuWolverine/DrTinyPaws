@@ -1,5 +1,6 @@
 using DrTinyPaws.Models;
 using DrTinyPaws.Services;
+using DrTinyPaws.Services.Updates;
 using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 using System;
@@ -14,9 +15,11 @@ public partial class DashboardViewModel : ViewModelBase
 {
     private readonly IDataStore _dataStore;
     private readonly INotificationService _notificationService;
+    private readonly IUpdateService _updateService;
     private MedicationIntake? _editingIntake;
     private MedicationIntake? _lastDeletedIntake;
     private CancellationTokenSource? _undoCts;
+    private bool _updateBannerDismissed;
     [Reactive] public partial WeeklyChartViewModel ChartViewModel { get; set; }
     public ObservableCollection<DoseGroup> DoseGroups { get; } = [];
     [Reactive] public partial DateTimeOffset EditingIntakeDate { get; set; } = DateTimeOffset.Now;
@@ -34,12 +37,23 @@ public partial class DashboardViewModel : ViewModelBase
     [Reactive] public partial int TotalDosesToday { get; set; }
     [Reactive] public partial string UndoBannerMessage { get; set; } = string.Empty;
     [Reactive] public partial bool IsQuickAddMenuOpen { get; set; }
+    [Reactive] public partial bool ShowUpdateBanner { get; set; }
+    [Reactive] public partial string UpdateBannerMessage { get; set; } = string.Empty;
+    [Reactive] public partial bool CanDownloadUpdate { get; set; }
+    [Reactive] public partial bool IsDownloadingUpdate { get; set; }
+    [Reactive] public partial bool IsUpdateReadyToRestart { get; set; }
+    [Reactive] public partial int UpdateDownloadProgress { get; set; }
 
-    public DashboardViewModel(INavigationService? navigationService, IDataStore dataStore, INotificationService notificationService)
+    public DashboardViewModel(
+        INavigationService? navigationService,
+        IDataStore dataStore,
+        INotificationService notificationService,
+        IUpdateService? updateService = null)
         : base(navigationService)
     {
         _dataStore = dataStore;
         _notificationService = notificationService;
+        _updateService = updateService ?? ServiceLocator.UpdateService;
         ChartViewModel = new WeeklyChartViewModel(navigationService);
 
         ChartViewModel.WeekChanged += () =>
@@ -66,6 +80,9 @@ public partial class DashboardViewModel : ViewModelBase
                 });
             };
         }
+
+        _updateService.StatusChanged += (_, status) => ApplyUpdateStatus(status);
+        ApplyUpdateStatus(_updateService.CurrentStatus);
 
         _ = InitializeAsync();
     }
@@ -221,6 +238,54 @@ public partial class DashboardViewModel : ViewModelBase
     {
         ShowNotificationBanner = false;
         NotificationBanner = string.Empty;
+    }
+
+    [ReactiveCommand]
+    public async Task DownloadUpdateAsync()
+    {
+        await _updateService.DownloadUpdatesAsync();
+    }
+
+    [ReactiveCommand]
+    public void RestartToUpdate()
+    {
+        _updateService.ApplyUpdatesAndRestart();
+    }
+
+    [ReactiveCommand]
+    public void DismissUpdateBanner()
+    {
+        _updateBannerDismissed = true;
+        ShowUpdateBanner = false;
+    }
+
+    private void ApplyUpdateStatus(UpdateStatus status)
+    {
+        if (Avalonia.Application.Current != null && !Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyUpdateStatus(status));
+            return;
+        }
+
+        CanDownloadUpdate = status.State == UpdateState.UpdateAvailable;
+        IsDownloadingUpdate = status.State == UpdateState.Downloading;
+        IsUpdateReadyToRestart = status.State == UpdateState.ReadyToRestart;
+        UpdateDownloadProgress = status.DownloadProgress ?? 0;
+
+        if (status.State == UpdateState.ReadyToRestart)
+        {
+            _updateBannerDismissed = false;
+        }
+
+        if (status.State is UpdateState.UpdateAvailable or UpdateState.Downloading or UpdateState.ReadyToRestart)
+        {
+            UpdateBannerMessage = status.Message;
+            ShowUpdateBanner = !_updateBannerDismissed;
+        }
+        else
+        {
+            ShowUpdateBanner = false;
+        }
     }
 
     public async Task InitializeAsync()

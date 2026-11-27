@@ -271,6 +271,79 @@
                 </StackPanel>
             </Border>
 
+            <!--  App Updates (Desktop Velopack)  -->
+            <Border Classes="m3-card-low" IsVisible="{Binding ShowUpdateSection}">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock
+                                  Grid.Column="0"
+                                  VerticalAlignment="Center"
+                                  Classes="title-small emphasized"
+                                  Text="App Updates" />
+                        <TextBlock
+                                  Grid.Column="1"
+                                  VerticalAlignment="Center"
+                                  Classes="label-medium muted"
+                                  Text="{Binding CurrentAppVersion}" />
+                    </Grid>
+
+                    <TextBlock
+                              Classes="body-medium muted"
+                              Text="{Binding UpdateStatusMessage}"
+                              TextWrapping="Wrap" />
+
+                    <ProgressBar
+                              Height="4"
+                              IsVisible="{Binding IsDownloadingUpdate}"
+                              Maximum="100"
+                              Minimum="0"
+                              Value="{Binding UpdateDownloadProgress}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                                  Classes="m3-tonal"
+                                  Command="{Binding CheckForUpdatesCommand}"
+                                  IsEnabled="{Binding !IsUpdateBusy}"
+                                  IsVisible="{Binding IsUpdateSupported}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="Update" />
+                                <TextBlock VerticalAlignment="Center" Text="Check for Updates" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                                  Classes="m3-filled"
+                                  Command="{Binding DownloadUpdateCommand}"
+                                  IsVisible="{Binding CanDownloadUpdate}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="Download" />
+                                <TextBlock VerticalAlignment="Center" Text="Download Update" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                                  Classes="m3-filled"
+                                  Command="{Binding RestartToUpdateCommand}"
+                                  IsVisible="{Binding IsUpdateReadyToRestart}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <materialIcons:MaterialIcon
+                                          Width="18"
+                                          Height="18"
+                                          VerticalAlignment="Center"
+                                          Kind="Restart" />
+                                <TextBlock VerticalAlignment="Center" Text="Restart &amp; Update" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
             <TextBlock
                       Classes="body-medium emphasized"
                       IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"

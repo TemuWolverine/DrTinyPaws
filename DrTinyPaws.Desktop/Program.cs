@@ -1,6 +1,7 @@
 using System;
 using Avalonia;
 using Avalonia.ReactiveUI;
+using Velopack;
 
 namespace DrTinyPaws.Desktop;
 
@@ -12,11 +13,14 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        VelopackApp.Build().Run();
+
         try
         {
             DrTinyPaws.Services.ServiceLocator.NotificationService = new DrTinyPaws.Desktop.Services.WindowsNotificationService();
             DrTinyPaws.Services.ServiceLocator.SecureStorage = new DrTinyPaws.Desktop.Services.DesktopSecureStorage();
             DrTinyPaws.Services.ServiceLocator.OAuthLauncher = new DrTinyPaws.Desktop.Services.DesktopOAuthLauncher();
+            DrTinyPaws.Services.ServiceLocator.UpdateService = new DrTinyPaws.Desktop.Services.VelopackUpdateService();
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         }
         catch (Exception ex)

@@ -41,16 +41,84 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install dependencies
-        run: dotnet restore DrTinyPaws.Desktop/DrTinyPaws.Desktop.csproj
+        run: dotnet restore DrTinyPaws.Desktop/DrTinyPaws.Desktop.csproj -r win-x64
 
       - name: Publish Windows (Single-File Self-Contained)
-        run: dotnet publish DrTinyPaws.Desktop/DrTinyPaws.Desktop.csproj -c Release -r win-x64 /p:Version=${{ needs.generate-version.outputs.version }} -o ./output/win-x64
+        run: dotnet publish DrTinyPaws.Desktop/DrTinyPaws.Desktop.csproj -c Release -r win-x64 /p:Version=${{ needs.generate-version.outputs.version }} /p:DebugType=none /p:DebugSymbols=false -o ./output/win-x64
+
+      - name: Remove PDB symbols from publish output
+        shell: pwsh
+        run: Remove-Item ./output/win-x64/*.pdb -Force -ErrorAction SilentlyContinue
+
+      - name: Install Velopack CLI
+        shell: pwsh
+        run: |
+          dotnet tool install -g vpk --version 1.2.161
+          "$env:USERPROFILE\.dotnet\tools" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Download previous Velopack release
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          New-Item -ItemType Directory -Force -Path ./velopack-releases | Out-Null
+          vpk download github --repoUrl "https://github.com/${{ github.repository }}" --token "$env:GITHUB_TOKEN" --outputDir ./velopack-releases
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::warning::No previous Velopack release feed found on GitHub; continuing with full package only."
+            $global:LASTEXITCODE = 0
+          }
+
+      - name: Pack Windows release with Velopack
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.generate-version.outputs.version }}"
+          vpk pack `
+            --packId DrTinyPaws.Desktop `
+            --packTitle "DrTinyPaws" `
+            --packVersion $ver `
+            --packDir ./output/win-x64 `
+            --mainExe DrTinyPaws.Desktop.exe `
+            --icon DrTinyPaws/Assets/drtinypaws.ico `
+            --runtime win-x64 `
+            --outputDir ./velopack-releases
+
+      - name: Stage Velopack release assets
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.generate-version.outputs.version }}"
+          $stage = "./output/win-x64-velopack"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          $required = @(
+            "releases.win.json",
+            "DrTinyPaws.Desktop-win-Setup.exe",
+            "DrTinyPaws.Desktop-win-Portable.zip",
+            "DrTinyPaws.Desktop-$ver-full.nupkg"
+          )
+          foreach ($name in $required) {
+            $src = Join-Path "./velopack-releases" $name
+            if (-not (Test-Path $src)) {
+              Get-ChildItem "./velopack-releases" | Select-Object Name, Length | Format-Table
+              throw "Missing expected Velopack asset: $name"
+            }
+            Copy-Item $src $stage
+          }
+          $optional = @(
+            "RELEASES",
+            "DrTinyPaws.Desktop-$ver-delta.nupkg"
+          )
+          foreach ($name in $optional) {
+            $src = Join-Path "./velopack-releases" $name
+            if (Test-Path $src) {
+              Copy-Item $src $stage
+            }
+          }
+          Get-ChildItem $stage | Select-Object Name, Length | Format-Table
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: win-x64-build
-          path: ./output/win-x64
+          path: ./output/win-x64-velopack
 
   androidbuild:
     needs:
@@ -121,10 +189,11 @@ jobs:
       - name: Package Release Assets
         run: |
           mkdir -p releases
-          # Package Windows zip
-          (cd win-x64 && zip -r ../releases/DrTinyPaws-Windows-x64.zip ./*)
+          # Copy Velopack Windows installer, portable zip, packages, and update feed
+          cp win-x64/* releases/
           # Package Android APK
           cp android/*.apk releases/DrTinyPaws.apk
+          ls -la releases/
 
       - name: Upload assets to published Release
         if: github.event_name == 'release'
