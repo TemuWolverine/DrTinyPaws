@@ -15,7 +15,7 @@
           d:DesignWidth="800"
           CanMaximize="False"
           ExtendClientAreaToDecorationsHint="True"
-          Icon="/Assets/avalonia-logo.ico"
+          Icon="/Assets/drtinypaws.ico"
           WindowDecorations="Full"
           WindowStartupLocation="CenterScreen"
           mc:Ignorable="d">

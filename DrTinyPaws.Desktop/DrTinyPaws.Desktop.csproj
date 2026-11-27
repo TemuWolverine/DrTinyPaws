@@ -8,6 +8,7 @@
 
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\DrTinyPaws\Assets\drtinypaws.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- Single-File Self-Contained Publishing (runs without .NET runtime installed) -->
